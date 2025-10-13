@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Home on Nathaniel Felleke</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content in Home on Nathaniel Felleke</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 13 Oct 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hello World</title>
+      <link>http://localhost:1313/posts/first-post/</link>
+      <pubDate>Mon, 13 Oct 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/first-post/</guid>
+      <description>&lt;p&gt;This is a sample post. Replace it with your own content.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>About</title>
+      <link>http://localhost:1313/about/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/about/</guid>
+      <description>&lt;div class=&#34;intro-with-photo&#34;&gt;&#xA;&lt;img src=&#34;http://localhost:1313/images/profile.jpg&#34; alt=&#34;Nathaniel Felleke&#34; class=&#34;profile-photo&#34;&gt;&#xA;&lt;div class=&#34;intro-text&#34;&gt;&#xA;&lt;p&gt;Hi, I&amp;rsquo;m Nathaniel Felleke — an engineer and builder passionate about creating systems that blend precision, design, and play.&lt;/p&gt;&#xA;&lt;p&gt;I&amp;rsquo;m currently a senior at MIT studying Electrical Engineering and Computer Science, where I work on embedded systems, FPGAs, and machine learning at the edge. I love building things that exist in the physical world — from medical devices to volumetric displays.&lt;/p&gt;&#xA;&lt;div class=&#34;contact-links&#34;&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://github.com/NathanielFelleke&#34;&gt;GitHub&lt;/a&gt; • &lt;a href=&#34;https://linkedin.com/in/nathaniel-felleke&#34;&gt;LinkedIn&lt;/a&gt; • &lt;a href=&#34;https://youtube.com/@NathanielFelleke&#34;&gt;YouTube&lt;/a&gt; • &lt;a href=&#34;https://www.hackster.io/NathanielFelleke&#34;&gt;Hackster&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&#xA;&lt;h2 id=&#34;now&#34;&gt;Now&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Developing low-power firmware for underwater sensor networks at MIT Media Lab&amp;rsquo;s Signal Kinetics Group&lt;/li&gt;&#xA;&lt;li&gt;Working as an Embedded Systems Engineer at a stealth neurotech startup, where I architect medical devices from concept to clinical deployment&lt;/li&gt;&#xA;&lt;li&gt;Taking courses in Digital Systems Lab II, Power Electronics Lab, Operating System Engineering, and Biomedical Imaging with MRI&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;coursework&#34;&gt;Coursework&lt;/h2&gt;&#xA;&lt;p&gt;&lt;em&gt;Fall 2025 (Current)&lt;/em&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Projects</title>
+      <link>http://localhost:1313/projects/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/</guid>
+      <description>&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Volumetric Display&lt;/strong&gt; – HUB75 + FPGA&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Compass That Points Anywhere&lt;/strong&gt; – GPS + magnetometer&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Looping Harp&lt;/strong&gt; – Leap Motion MIDI project&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>

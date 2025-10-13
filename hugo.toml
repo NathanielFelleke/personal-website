@@ -1,0 +1,28 @@
+baseURL = "http://localhost:1313/"
+
+languageCode = "en-us"
+title = "Nathaniel Felleke"
+theme = "minilife"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  subtitle = "Turning Ideas Into Reality"
+  accentColor = "#B8C4AA"
+  softWhite = "#FAF9F6"
+  fontPrimary = "Oxygen"
+  fontSecondary = "Oxygen"
+
+[menu]
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+  [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+  [[menu.main]]
+    name = "Posts"
+    url = "/posts/"

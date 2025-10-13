@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+{{ partial "head.html" . }}
+<body>
+  {{ block "header" . }}
+    {{ partial "header.html" . }}
+  {{ end }}
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+</body>
+</html>
