@@ -86,8 +86,8 @@ _Fall 2023_
 * 6.1210: Introduction to Algorithms
 * 6.1910: Computation Structures
 * 6.3800: Introduction to Inference
-* 14.73: The Challenge of World Poverty
 * 18.06: Linear Algebra
+* 14.73: The Challenge of World Poverty
 
 _Spring 2023_
 * 6.1010: Fundamentals of Programming
@@ -97,12 +97,12 @@ _Spring 2023_
 * 24.02: Moral Problems and the Good Life
 
 _Fall 2022_
-* 3.091: Introduction to Solid-State Chemistry
 * 6.1900: Introduction to Low-level Programming in C and Assembly
+* 3.091: Introduction to Solid-State Chemistry
 * 7.012: Introductory Biology
 * 14.02: Principles of Macroeconomics
 * 18.02: Multivariable Calculus
 
 ## Interests
 
-When I'm not building circuits or writing firmware, you can find me flying FPV drones, shooting film photography, exploring virtual reality, or out running.  I'm also a part of <a href="https://sae.mit.edu/">SAE @ MIT</a> and was Recruitment Chairman in 2024.
+When I'm not building circuits or writing firmware, you can find me flying FPV drones, shooting film photography, exploring virtual reality, or out running.  I'm also a part of <a href="https://sae.mit.edu/">MIT SAE</a> and was Recruitment Chairman in 2024.

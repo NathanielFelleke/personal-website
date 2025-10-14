@@ -5,7 +5,7 @@ image: "/images/film/cover.jpg"
 ---
 
 
-I started shooting film in 2019 and got hooked pretty quickly. I like how it slows everything down because every shot actually matters. Working in the darkroom is one of my favorite parts of the process. Watching an image appear on paper for the first time never gets old.
+I started shooting film in 2019 and have been hooked ever since. I like how it slows everything down because every shot actually matters. Working in the darkroom is one of my favorite parts of the process. Watching an image appear on paper for the first time never gets old.
 
 Film photography gives me a reason to get outside and pay attention. Whether I’m walking around my neighborhood or traveling somewhere new, it makes me notice light, space, and small details I’d usually miss. You can see my full portfolio <a href="https://www.flickr.com/photos/nathanielfelleke/">here</a>.
 
