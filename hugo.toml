@@ -26,3 +26,7 @@ theme = "minilife"
   [[menu.main]]
     name = "Posts"
     url = "/posts/"
+
+[caches]
+[caches.images]
+  dir = ':cacheDir/images'
