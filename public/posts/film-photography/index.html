@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Film Photography | Nathaniel Felleke</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" href="/images/favicon.svg">
+</head>
+<body>
+  
+    <header class="site-header">
+  <div class="header-content">
+    <div class="header-title">
+      <h1>
+        
+        <span class="section-name">Film Photography</span>
+        
+      </h1>
+    </div>
+    <nav class="header-nav">
+      
+        <a href="/about/">About</a>
+      
+        <a href="/posts/">Posts</a>
+      
+        <a href="/projects/">Projects</a>
+      
+    </nav>
+  </div>
+</header>
+  
+  <main>
+    
+<article class="single-page">
+  <div class="page-content">
+    <p>I started shooting film in 2019 and got hooked pretty quickly. I like how it slows everything down because every shot actually matters. Working in the darkroom is one of my favorite parts of the process. Watching an image appear on paper for the first time never gets old.</p>
+<p>Film photography gives me a reason to get outside and pay attention. Whether I’m walking around my neighborhood or traveling somewhere new, it makes me notice light, space, and small details I’d usually miss. You can see my full portfolio <a href="https://www.flickr.com/photos/nathanielfelleke/">here</a>.</p>
+<p>Right now I use two cameras. My 35mm Minolta 7000 was a great find at Swapfest and has been my go-to for quick, everyday shooting. I also use a Pentax 67, a medium format camera from the 1970s that used to be popular for studio and fashion work. It’s big and heavy, but the image quality makes it worth it.</p>
+<h3 id="nature--landscapes">Nature &amp; Landscapes</h3>
+<p><img src="/images/film/nature-1.jpg" alt="Nature 1">
+<em>Blue Hour on the Bay</em></p>
+<p><img src="/images/film/nature-2.jpg" alt="Nature 2">
+<em>Eerie Forest</em></p>
+<p><img src="/images/film/nature-3.jpg" alt="Nature 3">
+<em>Solitary Sunset</em></p>
+<p><img src="/images/film/nature-4.jpg" alt="Nature 3">
+<em>On the Sea</em></p>
+<h3 id="street--cityscapes">Street &amp; Cityscapes</h3>
+<p><img src="/images/film/street-1.jpg" alt="Street 1">
+<em>Flowers for Sale</em></p>
+<p><img src="/images/film/street-2.jpg" alt="Street 2">
+<em>Crossing the Charles</em></p>
+<p><img src="/images/film/street-3.jpg" alt="Street 3">
+<em>On the Corner</em></p>
+<h2 id="travel">Travel</h2>
+<p><img src="/images/film/travel-1.jpg" alt="Street 1">
+<em>Shapes</em></p>
+<p><img src="/images/film/travel-2.jpg" alt="Street 2">
+<em>Haleiwa Beach</em></p>
+<p><img src="/images/film/travel-3.jpg" alt="Street 3">
+<em>Away from Osaka Station</em></p>
+<h2 id="black--white">Black &amp; White</h2>
+<p><img src="/images/film/bw-1.jpg" alt="Street 1">
+<em>Sand Trails</em></p>
+<p><img src="/images/film/bw-2.jpg" alt="Street 2">
+<em>Lake Dock</em></p>
+<p><img src="/images/film/bw-3.jpg" alt="Street 3">
+<em>Mozart</em></p>
+<h3 id="night">Night</h3>
+<p><img src="/images/film/night-1.jpg" alt="Night 1">
+<em>Stop To The Past</em></p>
+<p><img src="/images/film/night-2.jpg" alt="Night 2">
+<em>Holiday Nights</em></p>
+
+  </div>
+</article>
+
+  </main>
+
+  
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img src="" alt="">
+  </div>
+
+  <script>
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const lightboxClose = lightbox.querySelector('.lightbox-close');
+
+    
+    document.querySelectorAll('.page-content img').forEach(img => {
+      img.addEventListener('click', function(e) {
+        e.stopPropagation();
+        lightboxImg.src = this.src;
+        lightboxImg.alt = this.alt;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    
+    lightbox.addEventListener('click', function() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    lightboxClose.addEventListener('click', function(e) {
+      e.stopPropagation();
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    
+    lightboxImg.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  });
+  </script>
+</body>
+</html>

@@ -90,6 +90,16 @@ a {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
+  position: relative;
+}
+
+/* Larger section title in header */
+body:not(.home) .site-header .header-title h1 {
+  font-size: 2.5rem;
+}
+
+body:not(.home) .site-header {
+  padding: 3.5rem 0 1rem 0;
 }
 
 .site-header .header-title h1 a {
@@ -99,6 +109,29 @@ a {
 
 .site-header .header-title h1 a:hover {
   color: #6B8E5F;
+}
+
+/* Section name animation */
+.site-name {
+  display: inline-block;
+}
+
+.section-name {
+  display: inline-block;
+  color: #202020;
+  font-weight: 700;
+  animation: slideInSection 0.5s ease;
+}
+
+@keyframes slideInSection {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .site-header .header-nav {
@@ -123,10 +156,7 @@ a {
 }
 
 .list-title {
-  font-size: 3.5rem;
-  margin: 0 0 0.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  display: none;
 }
 
 .list-intro {
@@ -140,6 +170,63 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 2.5rem;
+}
+
+/* Posts List (vertical layout) */
+body:has([data-section="posts"]) .list-grid {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 800px;
+}
+
+body:has([data-section="posts"]) .list-item {
+  border-radius: 8px;
+  border-width: 2px;
+}
+
+body:has([data-section="posts"]) .list-item-link {
+  flex-direction: row;
+  align-items: center;
+}
+
+body:has([data-section="posts"]) .list-item-img {
+  width: 150px;
+  min-width: 150px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+
+body:has([data-section="posts"]) .list-item-text {
+  padding: 1.25rem;
+}
+
+body:has([data-section="posts"]) .list-item-title {
+  font-size: 1.3rem;
+  margin: 0 0 0.5rem;
+}
+
+body:has([data-section="posts"]) .list-item-desc {
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+body:has([data-section="posts"]) .list-item-date {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+body:has([data-section="posts"]) .list-item:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  body:has([data-section="posts"]) .list-item-link {
+    flex-direction: column;
+  }
+
+  body:has([data-section="posts"]) .list-item-img {
+    width: 100%;
+  }
 }
 
 .list-item {
@@ -258,9 +345,7 @@ a {
 }
 
 .page-title {
-  font-size: 2.5rem;
-  margin: 0 0 2rem;
-  font-weight: 700;
+  display: none;
 }
 
 .page-content {
@@ -317,6 +402,124 @@ a {
   height: auto;
   border-radius: 8px;
   margin: 1.5rem 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.page-content img:hover {
+  transform: scale(1.02);
+}
+
+/* Photo Grid for Gallery Sections */
+.page-content h3 + p img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  margin: 0;
+}
+
+.page-content h3 {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+
+/* Create grid layout after h3 headings */
+.page-content h3 + p,
+.page-content h3 + p ~ p {
+  display: inline-block;
+  width: calc(33.333% - 1rem);
+  margin: 0.5rem;
+  vertical-align: top;
+}
+
+.page-content h3 + p img,
+.page-content h3 + p ~ p img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .page-content h3 + p,
+  .page-content h3 + p ~ p {
+    width: calc(50% - 1rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .page-content h3 + p,
+  .page-content h3 + p ~ p {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+}
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: fadeIn 0.3s ease;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  animation: zoomIn 0.3s ease;
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  color: white;
+  font-size: 3rem;
+  font-weight: 300;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  line-height: 1;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 /* PDF Embed */

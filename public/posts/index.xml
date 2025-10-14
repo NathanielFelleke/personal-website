@@ -6,14 +6,20 @@
     <description>Recent content in Posts on Nathaniel Felleke</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 13 Oct 2025 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Hello World</title>
-      <link>http://localhost:1313/posts/first-post/</link>
-      <pubDate>Mon, 13 Oct 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/first-post/</guid>
-      <description>&lt;p&gt;This is a sample post. Replace it with your own content.&lt;/p&gt;</description>
+      <title>Film Photography</title>
+      <link>http://localhost:1313/posts/film-photography/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/film-photography/</guid>
+      <description>&lt;p&gt;I started shooting film in 2019 and got hooked pretty quickly. I like how it slows everything down because every shot actually matters. Working in the darkroom is one of my favorite parts of the process. Watching an image appear on paper for the first time never gets old.&lt;/p&gt;&#xA;&lt;p&gt;Film photography gives me a reason to get outside and pay attention. Whether I’m walking around my neighborhood or traveling somewhere new, it makes me notice light, space, and small details I’d usually miss. You can see my full portfolio &lt;a href=&#34;https://www.flickr.com/photos/nathanielfelleke/&#34;&gt;here&lt;/a&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>FPV Drones</title>
+      <link>http://localhost:1313/posts/fpv-drones/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/fpv-drones/</guid>
+      <description>&lt;p&gt;On the way &amp;hellip;&lt;/p&gt;&#xA;&lt;p&gt;Until then, here&amp;rsquo;s &lt;a href=&#34;https://www.youtube.com/watch?v=ASZcxWnTdGM&#34;&gt;a video&lt;/a&gt; I made a while ago of some of my flying.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

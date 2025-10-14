@@ -1,5 +1,5 @@
 {{ define "main" }}
-<section class="list-page">
+<section class="list-page" data-section="{{ .Section }}">
   <h1 class="list-title">{{ .Title }}</h1>
   {{ if .Content }}
   <p class="list-intro">{{ .Content }}</p>

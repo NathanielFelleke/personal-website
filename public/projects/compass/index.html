@@ -14,7 +14,11 @@
     <header class="site-header">
   <div class="header-content">
     <div class="header-title">
-      <h1><a href="http://localhost:1313/">Nathaniel Felleke</a></h1>
+      <h1>
+        
+        <span class="section-name">How to Make (Almost) Anything</span>
+        
+      </h1>
     </div>
     <nav class="header-nav">
       
@@ -38,5 +42,56 @@
 </article>
 
   </main>
+
+  
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img src="" alt="">
+  </div>
+
+  <script>
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const lightboxClose = lightbox.querySelector('.lightbox-close');
+
+    
+    document.querySelectorAll('.page-content img').forEach(img => {
+      img.addEventListener('click', function(e) {
+        e.stopPropagation();
+        lightboxImg.src = this.src;
+        lightboxImg.alt = this.alt;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    
+    lightbox.addEventListener('click', function() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    lightboxClose.addEventListener('click', function(e) {
+      e.stopPropagation();
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    
+    lightboxImg.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  });
+  </script>
 </body>
 </html>

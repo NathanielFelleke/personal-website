@@ -6,42 +6,27 @@
     <description>Recent content in Home on Nathaniel Felleke</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 13 Oct 2025 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Hello World</title>
-      <link>http://localhost:1313/posts/first-post/</link>
-      <pubDate>Mon, 13 Oct 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/first-post/</guid>
-      <description>&lt;p&gt;This is a sample post. Replace it with your own content.&lt;/p&gt;</description>
+      <title></title>
+      <link>http://localhost:1313/projects/in_progress/dog-bark/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/in_progress/dog-bark/</guid>
+      <description></description>
     </item>
     <item>
-      <title>Hardware Random Number Generator</title>
-      <link>http://localhost:1313/projects/random-number/</link>
-      <pubDate>Tue, 13 May 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/projects/random-number/</guid>
-      <description>&lt;p&gt;A hardware random number generator built for 6.2040 (Analog Electronics Lab) that uses avalanche noise from a transistor to generate truly random numbers from 0-7.&lt;/p&gt;&#xA;&lt;h2 id=&#34;how-it-works&#34;&gt;How It Works&lt;/h2&gt;&#xA;&lt;p&gt;The system uses avalanche breakdown in a transistor to generate analog noise, which is then amplified and converted to digital bits. Three sample-and-hold circuits sample the noise at different times to create independent random bits, which are decoded into numbers 0-7. An ESP32 microcontroller reads and records the output.&lt;/p&gt;</description>
+      <title></title>
+      <link>http://localhost:1313/projects/in_progress/flamethrower/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/in_progress/flamethrower/</guid>
+      <description></description>
     </item>
     <item>
-      <title>FPGA 3Display</title>
-      <link>http://localhost:1313/projects/volumetric-display/</link>
-      <pubDate>Tue, 01 Oct 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/projects/volumetric-display/</guid>
-      <description>&lt;p&gt;3D volumetric display using a rotating LED matrix with custom Verilog controller.&lt;/p&gt;&#xA;&lt;h2 id=&#34;project-documentation&#34;&gt;Project Documentation&lt;/h2&gt;&#xA;&lt;div class=&#34;pdf-embed-container&#34;&gt;&#xA;  &lt;embed src=&#34;http://localhost:1313/pdfs/FPGA-3Display.pdf&#34; type=&#34;application/pdf&#34; class=&#34;pdf-embed&#34;&gt;&#xA;&lt;/div&gt;</description>
-    </item>
-    <item>
-      <title>How to Make (Almost) Anything</title>
-      <link>http://localhost:1313/projects/compass/</link>
-      <pubDate>Sun, 01 Sep 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/projects/compass/</guid>
-      <description>&lt;p&gt;GPS-enabled compass with magnetometer that can point to any location in the world.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Looping Harp</title>
-      <link>http://localhost:1313/projects/looping-harp/</link>
-      <pubDate>Thu, 01 Aug 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/projects/looping-harp/</guid>
-      <description>&lt;p&gt;Interactive MIDI project using Leap Motion for gesture-based music creation.&lt;/p&gt;</description>
+      <title></title>
+      <link>http://localhost:1313/projects/in_progress/litter/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/in_progress/litter/</guid>
+      <description></description>
     </item>
     <item>
       <title>About</title>
@@ -49,6 +34,48 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/about/</guid>
       <description>&lt;div class=&#34;intro-with-photo&#34;&gt;&#xA;&lt;img src=&#34;http://localhost:1313/images/profile.jpg&#34; alt=&#34;Nathaniel Felleke&#34; class=&#34;profile-photo&#34;&gt;&#xA;&lt;div class=&#34;intro-text&#34;&gt;&#xA;&lt;p&gt;Hi, I&amp;rsquo;m Nathaniel Felleke — an engineer and builder passionate about creating systems that blend precision, design, and play.&lt;/p&gt;&#xA;&lt;p&gt;I&amp;rsquo;m currently a senior at MIT studying Electrical Engineering and Computer Science, where I work on embedded systems, FPGAs, and machine learning at the edge. I love building novel things that exist in the physical world — from medical devices to volumetric displays.&lt;/p&gt;&#xA;&lt;div class=&#34;links-container&#34;&gt;&#xA;&lt;div class=&#34;resume-link&#34;&gt;&#xA;&lt;a href=&#34;http://localhost:1313/pdfs/Nathaniel_Felleke_Resume_.pdf&#34; class=&#34;resume-button&#34;&gt;View Resume&lt;/a&gt;&#xA;&lt;/div&gt;&#xA;&lt;div class=&#34;contact-links&#34;&gt;&#xA;&lt;a href=&#34;https://github.com/NathanielFelleke&#34;&gt;GitHub&lt;/a&gt; • &lt;a href=&#34;https://www.linkedin.com/in/nathaniel-felleke-280196204/&#34;&gt;LinkedIn&lt;/a&gt; • &lt;a href=&#34;https://www.youtube.com/@NathanielF&#34;&gt;YouTube&lt;/a&gt; • &lt;a href=&#34;https://www.hackster.io/NathanielF&#34;&gt;Hackster&lt;/a&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&#xA;&lt;h2 id=&#34;now&#34;&gt;Now&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Developing low-power firmware for underwater sensor networks at MIT Media Lab&amp;rsquo;s Signal Kinetics Group&lt;/li&gt;&#xA;&lt;li&gt;Working as an Embedded Systems Engineer at a stealth neurotech startup, where I architect medical devices from concept to clinical deployment&lt;/li&gt;&#xA;&lt;li&gt;Taking courses in Digital Systems Lab II, Power Electronics Lab, Operating System Engineering, and Biomedical Imaging with MRI&lt;/li&gt;&#xA;&lt;li&gt;Working on SilentSigil, a subvocalization classification project, at VR/AR@MIT&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;skills&#34;&gt;Skills&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Domains&lt;/strong&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Film Photography</title>
+      <link>http://localhost:1313/posts/film-photography/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/film-photography/</guid>
+      <description>&lt;p&gt;I started shooting film in 2019 and got hooked pretty quickly. I like how it slows everything down because every shot actually matters. Working in the darkroom is one of my favorite parts of the process. Watching an image appear on paper for the first time never gets old.&lt;/p&gt;&#xA;&lt;p&gt;Film photography gives me a reason to get outside and pay attention. Whether I’m walking around my neighborhood or traveling somewhere new, it makes me notice light, space, and small details I’d usually miss. You can see my full portfolio &lt;a href=&#34;https://www.flickr.com/photos/nathanielfelleke/&#34;&gt;here&lt;/a&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>FPGA 3Display</title>
+      <link>http://localhost:1313/projects/volumetric-display/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/volumetric-display/</guid>
+      <description>&lt;p&gt;3D volumetric display using a rotating LED matrix controlled by an FPGA.&lt;/p&gt;&#xA;&lt;h2 id=&#34;project-documentation&#34;&gt;Project Documentation&lt;/h2&gt;&#xA;&lt;div class=&#34;pdf-embed-container&#34;&gt;&#xA;  &lt;embed src=&#34;http://localhost:1313/pdfs/FPGA-3Display.pdf&#34; type=&#34;application/pdf&#34; class=&#34;pdf-embed&#34;&gt;&#xA;&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>FPV Drones</title>
+      <link>http://localhost:1313/posts/fpv-drones/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/fpv-drones/</guid>
+      <description>&lt;p&gt;On the way &amp;hellip;&lt;/p&gt;&#xA;&lt;p&gt;Until then, here&amp;rsquo;s &lt;a href=&#34;https://www.youtube.com/watch?v=ASZcxWnTdGM&#34;&gt;a video&lt;/a&gt; I made a while ago of some of my flying.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Hardware Random Number Generator</title>
+      <link>http://localhost:1313/projects/random-number/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/random-number/</guid>
+      <description>&lt;p&gt;A hardware random number generator built for 6.2040 (Analog Electronics Lab) that uses avalanche noise from a transistor to generate truly random numbers from 0-7.&lt;/p&gt;&#xA;&lt;h2 id=&#34;how-it-works&#34;&gt;How It Works&lt;/h2&gt;&#xA;&lt;p&gt;The system uses avalanche breakdown in a transistor to generate analog noise, which is then amplified and converted to digital bits. Three sample-and-hold circuits sample the noise at different times to create independent random bits, which are decoded into numbers 0-7. An ESP32 microcontroller reads and records the output.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>How to Make (Almost) Anything</title>
+      <link>http://localhost:1313/projects/htmaa/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/htmaa/</guid>
+      <description>&lt;p&gt;Take a look at &lt;a href=&#34;https://fab.cba.mit.edu/classes/863.24/people/NathanielGFelleke/&#34;&gt;my HTMAA site&lt;/a&gt;!&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>TinyML Aerial Forest Fire Detection</title>
+      <link>http://localhost:1313/projects/in_progress/forest-fire/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/in_progress/forest-fire/</guid>
+      <description>&lt;p&gt;Won the tinyML&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

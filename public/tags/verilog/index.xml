@@ -6,14 +6,13 @@
     <description>Recent content in Verilog on Nathaniel Felleke</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Oct 2024 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/verilog/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>FPGA 3Display</title>
       <link>http://localhost:1313/projects/volumetric-display/</link>
-      <pubDate>Tue, 01 Oct 2024 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/projects/volumetric-display/</guid>
-      <description>&lt;p&gt;3D volumetric display using a rotating LED matrix with custom Verilog controller.&lt;/p&gt;&#xA;&lt;h2 id=&#34;project-documentation&#34;&gt;Project Documentation&lt;/h2&gt;&#xA;&lt;div class=&#34;pdf-embed-container&#34;&gt;&#xA;  &lt;embed src=&#34;http://localhost:1313/pdfs/FPGA-3Display.pdf&#34; type=&#34;application/pdf&#34; class=&#34;pdf-embed&#34;&gt;&#xA;&lt;/div&gt;</description>
+      <description>&lt;p&gt;3D volumetric display using a rotating LED matrix controlled by an FPGA.&lt;/p&gt;&#xA;&lt;h2 id=&#34;project-documentation&#34;&gt;Project Documentation&lt;/h2&gt;&#xA;&lt;div class=&#34;pdf-embed-container&#34;&gt;&#xA;  &lt;embed src=&#34;http://localhost:1313/pdfs/FPGA-3Display.pdf&#34; type=&#34;application/pdf&#34; class=&#34;pdf-embed&#34;&gt;&#xA;&lt;/div&gt;</description>
     </item>
   </channel>
 </rss>

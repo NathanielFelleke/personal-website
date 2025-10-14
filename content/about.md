@@ -62,7 +62,7 @@ _Fall 2025 (Current)_
 * 6.S965: Digital Systems Laboratory II
 * 6.131: Power Electronics Laboratory
 * 6.1810: Operating Systems Engineering
-* 6.4800 Biomedical Imaging with MRI
+* 6.4800: Biomedical Imaging with MRI
 
 _Spring 2025_
 * 6.2040: Analog Electronics Lab

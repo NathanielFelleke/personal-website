@@ -1,8 +1,7 @@
 ---
 title: "Hardware Random Number Generator"
-date: 2025-05-13
 description: "True hardware random number generator using avalanche noise and analog circuits"
-image: "/images/projects/random-number.jpg"
+image: "/images/projects/random-number/cover.jpg"
 tags: ["Analog", "Hardware", "ESP32"]
 ---
 
@@ -21,6 +20,8 @@ The system uses avalanche breakdown in a transistor to generate analog noise, wh
 - 74LS138 3-to-8 decoder
 
 We collected over 1000 samples for statistical analysis. While the generator showed some bias toward numbers with fewer high bits (due to the DC noise offset), it successfully demonstrated true hardware random number generation using natural physical phenomena rather than deterministic algorithms.
+
+Take a look at the full project report below!
 
 ## Project Report
 
