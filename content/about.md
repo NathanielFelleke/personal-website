@@ -8,9 +8,9 @@ image: "/images/profile.jpg"
 <img src="/images/profile.jpg" alt="Nathaniel Felleke" class="profile-photo">
 <div class="intro-text">
 
-Hi, I'm Nathaniel Felleke — an engineer and builder passionate about creating systems that blend precision, design, and play.
+Hi, I'm Nathaniel Felleke — an engineer and builder passionate about creating systems that blend precision, design, and creativity.
 
-I'm currently a senior at MIT studying Electrical Engineering and Computer Science, where I work on embedded systems, FPGAs, and machine learning at the edge. I love building novel things that exist in the physical world — from medical devices to volumetric displays.
+I'm currently a senior at MIT studying Electrical Engineering and Computer Science, where I work on embedded systems, FPGAs, and machine learning at the edge. I absolutely love building novel things that exist in the physical world, from medical devices to volumetric displays.
 
 <div class="links-container">
 <div class="resume-link">

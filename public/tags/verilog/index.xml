@@ -12,7 +12,7 @@
       <link>http://localhost:1313/projects/volumetric-display/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/projects/volumetric-display/</guid>
-      <description>&lt;p&gt;3D volumetric display using a rotating LED matrix controlled by an FPGA.&lt;/p&gt;&#xA;&lt;h2 id=&#34;project-documentation&#34;&gt;Project Documentation&lt;/h2&gt;&#xA;&lt;div class=&#34;pdf-embed-container&#34;&gt;&#xA;  &lt;embed src=&#34;http://localhost:1313/pdfs/FPGA-3Display.pdf&#34; type=&#34;application/pdf&#34; class=&#34;pdf-embed&#34;&gt;&#xA;&lt;/div&gt;</description>
+      <description>&lt;p&gt;FPGA 3Display is a volumetric display built around a &lt;strong&gt;rotating 64×64 RGB HUB75 LED panel&lt;/strong&gt; controlled by a &lt;strong&gt;CMOD A7 FPGA&lt;/strong&gt;. As it spins, the system creates 3D images through persistence of vision, letting you see floating forms and animations that appear to hang in midair.&lt;/p&gt;&#xA;&lt;p&gt;We designed custom SystemVerilog modules to handle real-time rendering, synchronization, and data conversion between Cartesian and cylindrical coordinates. The display is powered through a slip ring, and an infrared break-beam sensor keeps each frame aligned with the rotation.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -16,8 +16,6 @@
   </url><url>
     <loc>http://localhost:1313/projects/volumetric-display/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/fpv/</loc>
-  </url><url>
     <loc>http://localhost:1313/posts/fpv-drones/</loc>
   </url><url>
     <loc>http://localhost:1313/tags/hardware/</loc>
@@ -37,8 +35,6 @@
     <loc>http://localhost:1313/projects/</loc>
   </url><url>
     <loc>http://localhost:1313/tags/</loc>
-  </url><url>
-    <loc>http://localhost:1313/tags/tinyml/</loc>
   </url><url>
     <loc>http://localhost:1313/tags/verilog/</loc>
   </url>
