@@ -28,12 +28,5 @@
       <guid>http://localhost:1313/projects/htmaa/</guid>
       <description>&lt;p&gt;Take a look at &lt;a href=&#34;https://fab.cba.mit.edu/classes/863.24/people/NathanielGFelleke/&#34;&gt;my HTMAA site&lt;/a&gt;!&lt;/p&gt;</description>
     </item>
-    <item>
-      <title>TinyML Aerial Forest Fire Detection</title>
-      <link>http://localhost:1313/projects/in_progress/forest-fire/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/projects/in_progress/forest-fire/</guid>
-      <description>&lt;p&gt;Won the tinyML&lt;/p&gt;</description>
-    </item>
   </channel>
 </rss>
