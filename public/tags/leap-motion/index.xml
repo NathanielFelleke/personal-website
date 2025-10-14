@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Leap Motion on Nathaniel Felleke</title>
+    <link>http://localhost:1313/tags/leap-motion/</link>
+    <description>Recent content in Leap Motion on Nathaniel Felleke</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 01 Aug 2024 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/leap-motion/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Looping Harp</title>
+      <link>http://localhost:1313/projects/looping-harp/</link>
+      <pubDate>Thu, 01 Aug 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/looping-harp/</guid>
+      <description>&lt;p&gt;Interactive MIDI project using Leap Motion for gesture-based music creation.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

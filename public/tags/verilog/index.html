@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verilog | Nathaniel Felleke</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" href="/images/favicon.svg">
+</head>
+<body>
+  
+    <header class="site-header">
+  <div class="header-content">
+    <div class="header-title">
+      <h1><a href="http://localhost:1313/">Nathaniel Felleke</a></h1>
+    </div>
+    <nav class="header-nav">
+      
+        <a href="/about/">About</a>
+      
+        <a href="/posts/">Posts</a>
+      
+        <a href="/projects/">Projects</a>
+      
+    </nav>
+  </div>
+</header>
+  
+  <main>
+    
+<section class="list-page">
+  <h1 class="list-title">Verilog</h1>
+  
+
+  <div class="list-grid">
+    
+    <div class="list-item">
+      <a href="/projects/volumetric-display/" class="list-item-link">
+        
+        <div class="list-item-img">
+          
+          <img src="/images/projects/volumetric-display.jpg" alt="FPGA 3Display" data-hover-src="/images/projects/volumetric-display.gif">
+          
+        </div>
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">FPGA 3Display</h2>
+          
+          <p class="list-item-desc">3D volumetric display using HUB75 LED matrix and FPGA</p>
+          
+          
+          <div class="list-item-date">Oct 1, 2024</div>
+          
+        </div>
+      </a>
+    </div>
+    
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const images = document.querySelectorAll('.list-item-img img[data-hover-src]');
+
+  images.forEach(img => {
+    const staticSrc = img.src;
+    const hoverSrc = img.getAttribute('data-hover-src');
+
+    
+    const preloadImg = new Image();
+    preloadImg.src = hoverSrc;
+
+    img.closest('.list-item').addEventListener('mouseenter', function() {
+      img.src = hoverSrc;
+    });
+
+    img.closest('.list-item').addEventListener('mouseleave', function() {
+      img.src = staticSrc;
+    });
+  });
+});
+</script>
+
+  </main>
+</body>
+</html>

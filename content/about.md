@@ -10,11 +10,16 @@ image: "/images/profile.jpg"
 
 Hi, I'm Nathaniel Felleke — an engineer and builder passionate about creating systems that blend precision, design, and play.
 
-I'm currently a senior at MIT studying Electrical Engineering and Computer Science, where I work on embedded systems, FPGAs, and machine learning at the edge. I love building things that exist in the physical world — from medical devices to volumetric displays.
+I'm currently a senior at MIT studying Electrical Engineering and Computer Science, where I work on embedded systems, FPGAs, and machine learning at the edge. I love building novel things that exist in the physical world — from medical devices to volumetric displays.
+
+<div class="links-container">
+<div class="resume-link">
+<a href="/pdfs/Nathaniel_Felleke_Resume_.pdf" class="resume-button">View Resume</a>
+</div>
 
 <div class="contact-links">
-
-<a href="https://github.com/NathanielFelleke">GitHub</a> • <a href="https://linkedin.com/in/nathaniel-felleke">LinkedIn</a> • <a href="https://youtube.com/@NathanielFelleke">YouTube</a> • <a href="https://www.hackster.io/NathanielFelleke">Hackster</a>
+<a href="https://github.com/NathanielFelleke">GitHub</a> • <a href="https://www.linkedin.com/in/nathaniel-felleke-280196204/">LinkedIn</a> • <a href="https://www.youtube.com/@NathanielF">YouTube</a> • <a href="https://www.hackster.io/NathanielF">Hackster</a>
+</div>
 </div>
 
 </div>
@@ -25,6 +30,30 @@ I'm currently a senior at MIT studying Electrical Engineering and Computer Scien
 - Developing low-power firmware for underwater sensor networks at MIT Media Lab's Signal Kinetics Group
 - Working as an Embedded Systems Engineer at a stealth neurotech startup, where I architect medical devices from concept to clinical deployment
 - Taking courses in Digital Systems Lab II, Power Electronics Lab, Operating System Engineering, and Biomedical Imaging with MRI
+- Working on SilentSigil, a subvocalization classification project, at VR/AR@MIT
+
+
+## Skills
+**Domains**
+* Low-power IoT Systems
+* Rapid Prototyping
+* Signal Processing
+* Real-time Operating Systems
+* Medical Device Development
+
+**Hardware & Embedded Systems**
+* FPGA Development (Verilog, SystemVerilog)
+* Embedded C/C++ Programming
+* ARM Cortex-M Microcontrollers
+* PCB Design & Prototyping
+* Digital Signal Processing
+
+**Software & Tools**
+* Python, C, Assembly
+* Machine Learning (TensorFlow Lite, Edge AI)
+* Git, Linux/Unix
+* CAD/CAM Tools
+
 
 
 ## Coursework

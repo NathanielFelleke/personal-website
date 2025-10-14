@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>FPGA on Nathaniel Felleke</title>
+    <link>http://localhost:1313/tags/fpga/</link>
+    <description>Recent content in FPGA on Nathaniel Felleke</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Oct 2024 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/fpga/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>FPGA 3Display</title>
+      <link>http://localhost:1313/projects/volumetric-display/</link>
+      <pubDate>Tue, 01 Oct 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/volumetric-display/</guid>
+      <description>&lt;p&gt;3D volumetric display using a rotating LED matrix with custom Verilog controller.&lt;/p&gt;&#xA;&lt;h2 id=&#34;project-documentation&#34;&gt;Project Documentation&lt;/h2&gt;&#xA;&lt;div class=&#34;pdf-embed-container&#34;&gt;&#xA;  &lt;embed src=&#34;http://localhost:1313/pdfs/FPGA-3Display.pdf&#34; type=&#34;application/pdf&#34; class=&#34;pdf-embed&#34;&gt;&#xA;&lt;/div&gt;</description>
+    </item>
+  </channel>
+</rss>

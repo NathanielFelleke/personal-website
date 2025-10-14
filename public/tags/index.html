@@ -32,11 +32,165 @@
     
 <section class="list-page">
   <h1 class="list-title">Tags</h1>
+  
 
   <div class="list-grid">
     
+    <div class="list-item">
+      <a href="/tags/analog/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">Analog</h2>
+          
+          
+          <div class="list-item-date">May 13, 2025</div>
+          
+        </div>
+      </a>
+    </div>
+    
+    <div class="list-item">
+      <a href="/tags/esp32/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">ESP32</h2>
+          
+          
+          <div class="list-item-date">May 13, 2025</div>
+          
+        </div>
+      </a>
+    </div>
+    
+    <div class="list-item">
+      <a href="/tags/hardware/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">Hardware</h2>
+          
+          
+          <div class="list-item-date">May 13, 2025</div>
+          
+        </div>
+      </a>
+    </div>
+    
+    <div class="list-item">
+      <a href="/tags/fpga/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">FPGA</h2>
+          
+          
+          <div class="list-item-date">Oct 1, 2024</div>
+          
+        </div>
+      </a>
+    </div>
+    
+    <div class="list-item">
+      <a href="/tags/verilog/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">Verilog</h2>
+          
+          
+          <div class="list-item-date">Oct 1, 2024</div>
+          
+        </div>
+      </a>
+    </div>
+    
+    <div class="list-item">
+      <a href="/tags/embedded/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">Embedded</h2>
+          
+          
+          <div class="list-item-date">Sep 1, 2024</div>
+          
+        </div>
+      </a>
+    </div>
+    
+    <div class="list-item">
+      <a href="/tags/gps/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">GPS</h2>
+          
+          
+          <div class="list-item-date">Sep 1, 2024</div>
+          
+        </div>
+      </a>
+    </div>
+    
+    <div class="list-item">
+      <a href="/tags/leap-motion/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">Leap Motion</h2>
+          
+          
+          <div class="list-item-date">Aug 1, 2024</div>
+          
+        </div>
+      </a>
+    </div>
+    
+    <div class="list-item">
+      <a href="/tags/midi/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">MIDI</h2>
+          
+          
+          <div class="list-item-date">Aug 1, 2024</div>
+          
+        </div>
+      </a>
+    </div>
+    
+    <div class="list-item">
+      <a href="/tags/music/" class="list-item-link">
+        
+        <div class="list-item-text">
+          <h2 class="list-item-title">Music</h2>
+          
+          
+          <div class="list-item-date">Aug 1, 2024</div>
+          
+        </div>
+      </a>
+    </div>
+    
   </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const images = document.querySelectorAll('.list-item-img img[data-hover-src]');
+
+  images.forEach(img => {
+    const staticSrc = img.src;
+    const hoverSrc = img.getAttribute('data-hover-src');
+
+    
+    const preloadImg = new Image();
+    preloadImg.src = hoverSrc;
+
+    img.closest('.list-item').addEventListener('mouseenter', function() {
+      img.src = hoverSrc;
+    });
+
+    img.closest('.list-item').addEventListener('mouseleave', function() {
+      img.src = staticSrc;
+    });
+  });
+});
+</script>
 
   </main>
 </body>

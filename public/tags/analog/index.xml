@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Analog on Nathaniel Felleke</title>
+    <link>http://localhost:1313/tags/analog/</link>
+    <description>Recent content in Analog on Nathaniel Felleke</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 13 May 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/analog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hardware Random Number Generator</title>
+      <link>http://localhost:1313/projects/random-number/</link>
+      <pubDate>Tue, 13 May 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/random-number/</guid>
+      <description>&lt;p&gt;A hardware random number generator built for 6.2040 (Analog Electronics Lab) that uses avalanche noise from a transistor to generate truly random numbers from 0-7.&lt;/p&gt;&#xA;&lt;h2 id=&#34;how-it-works&#34;&gt;How It Works&lt;/h2&gt;&#xA;&lt;p&gt;The system uses avalanche breakdown in a transistor to generate analog noise, which is then amplified and converted to digital bits. Three sample-and-hold circuits sample the noise at different times to create independent random bits, which are decoded into numbers 0-7. An ESP32 microcontroller reads and records the output.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

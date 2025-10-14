@@ -119,74 +119,136 @@ a {
 
 /* List/Projects Grid */
 .list-page {
-  padding: 2rem 0;
+  padding: 2rem 0 4rem;
 }
 
 .list-title {
-  font-size: 2.5rem;
-  margin: 0 0 2rem;
+  font-size: 3.5rem;
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.list-intro {
+  color: #606060;
+  font-size: 1.2rem;
+  margin: 0 0 3.5rem;
+  font-style: italic;
 }
 
 .list-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  grid-auto-rows: auto;
-  gap: 1.5rem;
-  row-gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2.5rem;
 }
 
 .list-item {
   background: #fff;
-  border: 2px solid #d0d0d0;
-  border-radius: 8px;
+  border: 3px solid #d0d0d0;
+  border-radius: 12px;
   overflow: hidden;
-  transition: all 0.2s ease;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.list-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  box-shadow: 0 12px 40px rgba(107, 142, 95, 0.3);
 }
 
 .list-item:hover {
-  border-color: #B8C4AA;
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-color: #6B8E5F;
+  transform: translateY(-8px) rotate(-1deg);
+}
+
+.list-item:hover::after {
+  opacity: 1;
+}
+
+.list-item:nth-child(even):hover {
+  transform: translateY(-8px) rotate(1deg);
 }
 
 .list-item-link {
   text-decoration: none;
   color: inherit;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .list-item-img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1;
   overflow: hidden;
-  background: #e0e0e0;
+  background: linear-gradient(135deg, #B8C4AA 0%, #8FA882 100%);
+  position: relative;
 }
+
 
 .list-item-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: contrast(1.05) saturate(1.1);
+}
+
+.list-item:hover .list-item-img img {
+  transform: scale(1.08);
+}
+
+/* Hover GIF effect */
+.list-item-img img[data-hover-src] {
+  cursor: pointer;
 }
 
 .list-item-text {
-  padding: 1.5rem;
+  padding: 1.75rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
 }
 
 .list-item-title {
   font-size: 1.5rem;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+}
+
+.list-item:hover .list-item-title {
+  color: #6B8E5F;
 }
 
 .list-item-desc {
   color: #606060;
-  margin: 0 0 1rem;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  flex-grow: 1;
 }
 
 .list-item-date {
-  color: #808080;
-  font-size: 0.9rem;
+  color: #909090;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 /* Single Page / About Page */
@@ -257,6 +319,28 @@ a {
   margin: 1.5rem 0;
 }
 
+/* PDF Embed */
+.pdf-embed-container {
+  margin: 2rem 0;
+  border: 2px solid #d0d0d0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.pdf-embed {
+  width: 100%;
+  height: 800px;
+  border: none;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .pdf-embed {
+    height: 600px;
+  }
+}
+
 /* Profile photo to the left of intro text */
 .intro-with-photo {
   display: flex;
@@ -305,6 +389,67 @@ a {
 .contact-links a:hover {
   color: #202020;
   border-bottom-color: #202020;
+}
+
+/* Links Container */
+.links-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+/* Resume Button */
+.resume-link {
+  flex-shrink: 0;
+}
+
+.resume-button {
+  display: inline-block;
+  background: #6B8E5F;
+  color: #fff !important;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border: none !important;
+}
+
+.resume-button:hover {
+  background: #5a7a4f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(107, 142, 95, 0.3);
+  color: #fff !important;
+  border: none !important;
+}
+
+/* Skills section grid */
+.page-content .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+
+.page-content .skills-grid > div {
+  margin: 0;
+}
+
+.page-content .skills-grid strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.page-content .skills-grid ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.page-content .skills-grid li {
+  margin: 0.3rem 0;
 }
 
 @media (max-width: 600px) {

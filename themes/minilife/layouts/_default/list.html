@@ -1,6 +1,9 @@
 {{ define "main" }}
 <section class="list-page">
   <h1 class="list-title">{{ .Title }}</h1>
+  {{ if .Content }}
+  <p class="list-intro">{{ .Content }}</p>
+  {{ end }}
 
   <div class="list-grid">
     {{ range .Pages }}
@@ -8,7 +11,11 @@
       <a href="{{ .RelPermalink }}" class="list-item-link">
         {{ if .Params.image }}
         <div class="list-item-img">
+          {{ if .Params.image_hover }}
+          <img src="{{ .Params.image }}" alt="{{ .Title }}" data-hover-src="{{ .Params.image_hover }}">
+          {{ else }}
           <img src="{{ .Params.image }}" alt="{{ .Title }}">
+          {{ end }}
         </div>
         {{ end }}
         <div class="list-item-text">
@@ -25,4 +32,27 @@
     {{ end }}
   </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const images = document.querySelectorAll('.list-item-img img[data-hover-src]');
+
+  images.forEach(img => {
+    const staticSrc = img.src;
+    const hoverSrc = img.getAttribute('data-hover-src');
+
+    // Preload the GIF
+    const preloadImg = new Image();
+    preloadImg.src = hoverSrc;
+
+    img.closest('.list-item').addEventListener('mouseenter', function() {
+      img.src = hoverSrc;
+    });
+
+    img.closest('.list-item').addEventListener('mouseleave', function() {
+      img.src = staticSrc;
+    });
+  });
+});
+</script>
 {{ end }}

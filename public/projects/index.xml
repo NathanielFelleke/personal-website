@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Projects on Nathaniel Felleke</title>
+    <link>http://localhost:1313/projects/</link>
+    <description>Recent content in Projects on Nathaniel Felleke</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 13 May 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/projects/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hardware Random Number Generator</title>
+      <link>http://localhost:1313/projects/random-number/</link>
+      <pubDate>Tue, 13 May 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/random-number/</guid>
+      <description>&lt;p&gt;A hardware random number generator built for 6.2040 (Analog Electronics Lab) that uses avalanche noise from a transistor to generate truly random numbers from 0-7.&lt;/p&gt;&#xA;&lt;h2 id=&#34;how-it-works&#34;&gt;How It Works&lt;/h2&gt;&#xA;&lt;p&gt;The system uses avalanche breakdown in a transistor to generate analog noise, which is then amplified and converted to digital bits. Three sample-and-hold circuits sample the noise at different times to create independent random bits, which are decoded into numbers 0-7. An ESP32 microcontroller reads and records the output.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>FPGA 3Display</title>
+      <link>http://localhost:1313/projects/volumetric-display/</link>
+      <pubDate>Tue, 01 Oct 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/volumetric-display/</guid>
+      <description>&lt;p&gt;3D volumetric display using a rotating LED matrix with custom Verilog controller.&lt;/p&gt;&#xA;&lt;h2 id=&#34;project-documentation&#34;&gt;Project Documentation&lt;/h2&gt;&#xA;&lt;div class=&#34;pdf-embed-container&#34;&gt;&#xA;  &lt;embed src=&#34;http://localhost:1313/pdfs/FPGA-3Display.pdf&#34; type=&#34;application/pdf&#34; class=&#34;pdf-embed&#34;&gt;&#xA;&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>How to Make (Almost) Anything</title>
+      <link>http://localhost:1313/projects/compass/</link>
+      <pubDate>Sun, 01 Sep 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/compass/</guid>
+      <description>&lt;p&gt;GPS-enabled compass with magnetometer that can point to any location in the world.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Looping Harp</title>
+      <link>http://localhost:1313/projects/looping-harp/</link>
+      <pubDate>Thu, 01 Aug 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/projects/looping-harp/</guid>
+      <description>&lt;p&gt;Interactive MIDI project using Leap Motion for gesture-based music creation.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

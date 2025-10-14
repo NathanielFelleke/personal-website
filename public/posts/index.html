@@ -32,6 +32,7 @@
     
 <section class="list-page">
   <h1 class="list-title">Posts</h1>
+  
 
   <div class="list-grid">
     
@@ -50,6 +51,29 @@
     
   </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const images = document.querySelectorAll('.list-item-img img[data-hover-src]');
+
+  images.forEach(img => {
+    const staticSrc = img.src;
+    const hoverSrc = img.getAttribute('data-hover-src');
+
+    
+    const preloadImg = new Image();
+    preloadImg.src = hoverSrc;
+
+    img.closest('.list-item').addEventListener('mouseenter', function() {
+      img.src = hoverSrc;
+    });
+
+    img.closest('.list-item').addEventListener('mouseleave', function() {
+      img.src = staticSrc;
+    });
+  });
+});
+</script>
 
   </main>
 </body>
