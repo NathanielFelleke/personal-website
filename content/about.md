@@ -30,7 +30,6 @@ I'm currently a senior at MIT studying Electrical Engineering and Computer Scien
 - Developing low-power firmware for underwater sensor networks at MIT Media Lab's Signal Kinetics Group
 - Working as an Embedded Systems Engineer at a stealth neurotech startup, where I architect medical devices from concept to clinical deployment
 - Taking courses in Digital Systems Lab II, Power Electronics Lab, Operating System Engineering, and Biomedical Imaging with MRI
-- Working on SilentSigil, a subvocalization classification project, at VR/AR@MIT
 
 
 ## Skills
