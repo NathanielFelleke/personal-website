@@ -232,7 +232,7 @@ const site = (() => {
     }
     const still = () => { // one picture, with everything that moved at its end
       frame = 0; if (!canvas.isConnected) return; if (walk && it) { az = FRONT; walk = null; at = facing(az); } // it may stand with its back to where you go
-      if (course) at = facing(az); course = null; into = false; back = it ? aim : 0; wiped = 512; power = 1; through = 0; settle(1); paint(); if (!calm.matches) next();
+      if (course) at = facing(az); course = null; into = false; back = it ? aim : 0; wiped = 512; power = 1; through = 0; settle(1); paint(); if (!calm.matches || now?.hold) next();
     };
     const next = () => { if (frame || path && !now) return; if (calm.matches && !now?.hold) frame = requestAnimationFrame(still); else if (seen) frame = requestAnimationFrame(tick); }; // a game moves even with reduced motion: it was asked for
 
