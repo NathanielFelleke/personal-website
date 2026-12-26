@@ -343,6 +343,8 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
 
 
 .lost { min-height: 60svh; }
+body:has(.lost) { display: flex; flex-direction: column; min-height: 100svh; } /* the footer at the foot of the screen, however high that is */
+body:has(.lost) main { flex: 1; }
 
 /* Lists of projects and posts */
 .list-title { padding: 1.5rem var(--pad) .25rem; }
