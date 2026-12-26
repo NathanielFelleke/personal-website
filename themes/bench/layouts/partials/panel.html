@@ -1,0 +1,24 @@
+{{/* Any picture, the way the program behind the LED panel would show it. bench.js has the program's picture code, tools/panel.mjs checks it against the C++. */}}
+<div class="panel">
+  <button class="panel-look" type="button" aria-label="The LED panel"><canvas width="128" height="128"></canvas></button>
+  <noscript><img src="/media/panel.webp" alt="The Golden Gate Bridge in round LEDs."></noscript>
+  <p class="panel-says" role="status">Press the panel to look closer.</p>
+  <div class="panel-pics" role="group" aria-label="Picture on the panel">
+    <button type="button" aria-pressed="true"><img src="/media/film/nature-1-640.webp" width="640" height="504" alt="The Golden Gate Bridge at dusk"></button>
+    <button type="button" aria-pressed="false"><img src="/media/film/night-1-640.webp" width="640" height="428" alt="A gas station at night"></button>
+    <button type="button" aria-pressed="false"><img src="/media/film/street-1-640.webp" width="640" height="424" alt="Pink tulips in crates"></button>
+    <button type="button" aria-pressed="false"><img src="/media/film/street-3-640.webp" width="640" height="802" alt="A corner building with graffiti"></button>
+    <label><input type="file" accept="image/*"><span>Yours</span></label>
+  </div>
+  <p>Your picture never leaves your browser.</p>
+  <div class="spin-pick"><div role="group" aria-label="Palette">
+    <button type="button" aria-pressed="true" data-colors="172038 253a5e 3c5e8b 4f8fba 73bed3 a4dddb 19332d 25562e 468232 75a743 a8ca58 d0da91 4d2b32 7a4841 ad7757 c09473 d7b594 e7d5b3 341c27 602c2c 884b2b be772b de9e41 e8c170 241527 411d31 752438 a53030 cf573c da863e 1e1d39 402751 7a367b a23e8c c65197 df84a5 090a14 10141f 151d28 202e37 394a50 577277 819796 a8b5b2 c7cfcc ebede9">Apollo</button>
+    <button type="button" aria-pressed="false" data-colors="1f1f29 413a42 596070 96a2b3 eaf0d8">Ink</button>
+    <button type="button" aria-pressed="false" data-colors="d1b187 c77b58 ae5d40 79444a 4b3d44 ba9158 927441 4d4539 77743b b3a555 d2c9a5 8caba1 4b726e 574852 847875 ab9b8e">Lost Century</button>
+    <button type="button" aria-pressed="false" data-colors="08030e 0f1314 1b1f1f 313738 566661 6c8680 1e0311 3a0b17 4b191f 8f252e b23a3a bd5d49 bea1a1 d8b3b3 efdada f9f4f4 1c0a04 2f1b0e 422817 51391f 614b2c 6f5e36 817744 9e9962 bab380 9f4a12 b65f1b c77a25 d9953a f0c151 f0d778 f4e2a1 6a6d46 878b5a 95a967 b6c77e bed983 d7e698 ecf1b8 0d421c 12561d 2d782f 438e3e 65a84f 8dc168 004e78 206f85 2e9298 42bdb5 78d9c4 a8ebbf 151b47 1f2a56 2e3d60 3e5174 4d6e87 619ca5 1b0c1e 2d172c 45293f 512f61 8058a1 9975cc a9a0f5">Moor64</button>
+    <button type="button" aria-pressed="false" data-colors="000000 1d2b53 7e2553 008751 ab5236 5f574f c2c3c7 fff1e8 ff004d ffa300 ffec27 00e436 29adff 83769c ff77a8 ffccaa">PICO-8</button>
+    <button type="button" aria-pressed="false" data-colors="0d2b45 203c56 544e68 8d697a d08159 ffaa5e ffd4a3 ffecd6">SLSO8</button>
+    <button type="button" aria-pressed="false" data-colors="140e1e 2d1a71 3257be 409def 70dbff bfffff 3e32d5 6e6aff a6adff d8e0ff 652bbc b44cef ec8cff ffcdff 480e55 941887 e444c3 ff91e2 190c12 550e2b af102e ff424f ff9792 ffd5cf 491d1e aa2c1e f66d1e ffae68 ffe1b5 492917 97530f dd8c00 fbc800 fff699 0c101b 0e3e12 38741a 6cb328 afe356 e4fca2 0d384c 177578 00bc9f 6becbd c9fccc 353234 665d5b 998d86 cdbfb3 eae6da 2f3143 505d6d 7b95a0 a6cfd0 dfeae4 8d4131 cb734d efaf79 9c2b3b e45761 ffffff 000000 e4162b ffff40">The Perfect Palette 2.0</button>
+  </div></div>
+  <div class="spin-see"><div class="spin-switch"><button class="panel-spread" type="button" aria-pressed="true">Dithering</button></div></div>
+</div>

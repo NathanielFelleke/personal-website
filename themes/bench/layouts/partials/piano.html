@@ -1,0 +1,28 @@
+{{/* Piano Hero on a piano, or flat. tools/piano-rig.mjs packs the first from the CAD and upright.js draws it; tools/piano.mjs
+     draws the second, which is what you see without scripts or WebGL. piano.js makes both play. */}}
+<div class="piano" data-rig="/media/piano.bin">
+  <div class="piano-view">
+    {{ $picture := resources.Get "img/piano.svg" }}{{ $picture.Content | safeHTML }}
+    <canvas tabindex="0" role="img" aria-label="A model of Piano Hero on an upright piano: three panels of lights in a row above the keys. The first notes of Für Elise are falling. Drag, or use the arrow keys, to walk around it."></canvas>
+    <p class="piano-wait" role="status" data-wait="The first note sounds when it reaches the keys, in four seconds."></p>
+    <button class="piano-mute" type="button" hidden></button>
+    <p class="turn-hint" aria-hidden="true">Drag to turn it</p>
+  </div>
+  <div class="piano-set">
+    <div class="piano-top">
+      <p class="piano-piece" role="status"><b>Für Elise</b> <span>The first eight bars</span></p>
+      <button class="piano-sound" type="button" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z"/><path class="on" d="M15 8.5a5 5 0 0 1 0 7M17.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="M15.5 9l6 6M21.5 9l-6 6"/></svg>Sound on</button>
+    </div>
+    <button class="piano-play" type="button" data-play="Play Für Elise" data-stop="Stop">Play Für Elise</button>
+    <div class="spin-switch" role="group" aria-label="Speed">
+      <button type="button" data-sixteenth="600" aria-pressed="false">Slow</button>
+      <button type="button" data-sixteenth="300" aria-pressed="true">Faster</button>
+    </div>
+    <div class="spin-switch piano-look" role="group" aria-label="What to look at">
+      <button type="button" data-look="piano" aria-pressed="true">Piano</button>
+      <button type="button" data-look="machine" aria-pressed="false">Machine</button>
+      <button type="button" data-look="flat" aria-pressed="false">Flat</button>
+    </div>
+    <p class="piano-own"><label><input type="file" accept=".mid,.midi,audio/midi,audio/x-midi">Play your own MIDI</label> <button type="button" hidden>Back to Für Elise</button> <span role="status">Your file is never uploaded.</span></p>
+  </div>
+</div>

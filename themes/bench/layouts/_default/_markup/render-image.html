@@ -1,0 +1,5 @@
+{{- $size := imageConfig (printf "static%s" .Destination) -}}
+<figure{{ if or (gt $size.Height $size.Width) (gt 1100 $size.Width) }} class="tall"{{ end }} style="--w: {{ $size.Width }}; --h: {{ $size.Height }}">
+  <img src="{{ .Destination }}"{{ if in .Destination "/media/film/" }} srcset="{{ replace .Destination ".webp" "-640.webp" }} 640w, {{ .Destination }} {{ $size.Width }}w" sizes="(min-width: 900px) 50vw, 100vw"{{ end }} width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .Text }}" loading="lazy">
+  {{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

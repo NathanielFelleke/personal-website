@@ -1,0 +1,9 @@
+<footer class="foot">
+  <ul>
+    {{ range .Site.Menus.links }}
+    <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+    {{ end }}
+    {{ with .Site.Params.resume }}<li><a href="{{ . }}">Resume</a></li>{{ end }}
+  </ul>
+  <p>{{ .Site.Title }}</p>
+</footer>

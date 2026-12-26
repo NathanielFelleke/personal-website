@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{/* The machine, to play with, and his words. */}}
+<section class="thing">
+  {{ partial "spin.html" (dict "open" true) }}
+  <div class="words">
+    <h1>{{ .Params.headline }}</h1>
+    {{ .Content }}
+    <p>{{ .Params.display }}</p>
+    <p><a class="go" href="/projects/volumetric-display/">How the display works</a></p>
+  </div>
+</section>
+{{ if eq .Site.Params.photo "below" }}
+<section class="him">
+  <img src="/media/chair-square.webp" width="820" height="820" loading="lazy" alt="Nathaniel, in a green sweater and orange safety glasses, leaning back in the wooden chair he built and smiling.">
+  <p><a class="go" href="/projects/lounge-chair/">I built the chair, too</a></p>
+</section>
+{{ end }}
+
+{{ with .Site.GetPage "/projects" }}
+<section class="built">
+  <h2>Things I’ve built</h2>
+  <p>Most of it at MIT, and some of it with others.</p>
+  {{ range .Pages }}
+  {{ if ne .RelPermalink "/projects/volumetric-display/" }}
+  <a class="item" href="{{ .RelPermalink }}">
+    <img src="{{ .Params.photo }}" width="{{ .Params.photow }}" height="{{ .Params.photoh }}" alt="" loading="lazy"{{ with .Params.photopos }} style="object-position: {{ . | safeCSS }}"{{ end }}>
+    <div>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Params.went }}</p>
+    </div>
+  </a>
+  {{ end }}
+  {{ end }}
+</section>
+{{ end }}
+
+{{ with .Site.GetPage "/posts/film-photography" }}
+<section class="one-photo">
+  <a href="{{ .RelPermalink }}"><img src="/media/film/night-1.webp" srcset="/media/film/night-1-640.webp 640w, /media/film/night-1.webp 1023w" sizes="(min-width: 900px) 60vw, 100vw" width="1023" height="684" loading="lazy" alt="An old Flying A gas station lit up at night, with a vintage car under its roof."></a>
+  <div class="words">
+    <p>{{ .Params.teaser }}</p>
+    <p><a class="go" href="{{ .RelPermalink }}">{{ .Params.link }}</a></p>
+  </div>
+</section>
+{{ end }}
+<script>{ // the photos wait until the display has its files (bench.js says when) or somebody scrolls: on a slow line they would hold it up
+  const photos = document.querySelectorAll('section img[loading]'), go = () => photos.forEach(i => { i.srcset ||= i.dataset.srcset ?? ''; i.src ||= i.dataset.src; });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) photos.forEach(i => { for (const a of ['src', 'srcset']) if (i[a]) { i.dataset[a] = i.getAttribute(a); i.removeAttribute(a); } });
+  for (const e of ['display', 'scroll']) addEventListener(e, go, { once: true });
+}</script>
+{{ end }}

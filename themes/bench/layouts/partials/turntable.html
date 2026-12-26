@@ -1,0 +1,17 @@
+{{/* The real display, filmed on a phone. tools/turntable.mjs made the pictures; bench.js turns them. */}}
+<div class="turn" data-frames="/media/turn-frames.webp" data-count="37" data-cols="8" data-rows="5">
+  <div class="turn-box">
+    <img src="/media/turn-still.webp" width="1080" height="1440" alt="An LED panel spinning inside a metal frame on a workbench, drawing a TIE Fighter in blue-white dots of light." fetchpriority="high">
+    <canvas width="432" height="576" aria-hidden="true"></canvas>
+    <noscript><img src="/media/turn-full.webp" width="1080" height="1440" alt=""></noscript>
+  </div>
+  <div class="turn-grip" role="slider" tabindex="0" aria-label="Turn the display by hand" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="0 degrees"></div>
+  <p class="turn-hint" aria-hidden="true">Drag to turn it</p>
+</div>
+{{ if .hold }}
+<div class="hold">
+  <label for="hold">How long your eye holds the light</label>
+  <input id="hold" type="range" min="1" max="37" value="6">
+  <div class="hold-ends" aria-hidden="true"><span>One slice</span><span>A whole turn</span></div>
+</div>
+{{ end }}

@@ -1,0 +1,4 @@
+{{/* The page's own object, drawn the way the display draws. tools/objects.mjs models them; bench.js takes this out without WebGL. */}}
+{{ with .Params.object }}
+<div class="corner" data-shapes="/media/{{ . }}.bin" data-shape="{{ $.Params.objectshape | default 0 }}"{{ if $.Params.objectsway }} data-sway{{ end }}><canvas role="img" aria-label="{{ $.Params.objectalt }}"></canvas></div>
+{{ end }}

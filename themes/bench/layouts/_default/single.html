@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article class="page">
+  <div class="split{{ if .Params.photopos }} big{{ end }}"{{ with .Params.photopos }} style="--at: {{ . | safeCSS }}"{{ end }}>
+    <h1>{{ .Params.heading | default .Title }}</h1>
+    {{ partial "corner.html" . }}
+    <div class="media">
+      {{ if eq .Params.top "turntable" }}
+      {{ partial "turntable.html" (dict "hold" true) }}
+      {{ else if eq .Params.top "panel" }}
+      {{ partial "panel.html" . }}
+      {{ else }}{{ with .Params.photo }}
+      <img src="{{ . }}" width="{{ $.Params.photow }}" height="{{ $.Params.photoh }}" alt="{{ $.Params.photoalt }}">
+      {{ end }}{{ end }}
+    </div>
+    <p class="lede">{{ .Params.lede }}</p>
+  </div>
+  <div class="prose">
+    {{ .Content }}
+    {{ with .Params.pdf }}
+    <p><a class="go" href="{{ . }}">{{ $.Params.pdftext }}</a></p>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

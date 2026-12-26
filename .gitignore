@@ -1,0 +1,4 @@
+# Hugo's output. The build puts everything in public/ online, so a copy kept here would bring deleted pages back.
+/public/
+/resources/_gen/
+.hugo_build.lock

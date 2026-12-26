@@ -1,0 +1,9 @@
+{{/* How often each number came up, counted in the report's figure 9.3. */}}
+<figure class="tally">
+  <div class="tally-bars">
+    {{ range $i, $n := .Page.Params.tally }}
+    <div style="--n: {{ $n }}"><span>{{ $n }}</span><b>{{ $i }}</b></div>
+    {{ end }}
+  </div>
+  <figcaption>How often each number came up in 1,073 presses. A fair generator would fill every bar to the line.</figcaption>
+</figure>

@@ -1,31 +1,59 @@
-baseURL = "http://localhost:1313/"
+baseURL = "https://nfelleke.com/"
 
 languageCode = "en-us"
 title = "Nathaniel Felleke"
-theme = "minilife"
+theme = "bench"
+enableRobotsTXT = true
+# No pages for tags: their old addresses lead to /projects/.
+disableKinds = ["taxonomy", "term"]
 
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    [markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
 
 [params]
-  subtitle = "Turning Ideas Into Reality"
-  accentColor = "#B8C4AA"
-  softWhite = "#FAF9F6"
-  fontPrimary = "Oxygen"
-  fontSecondary = "Oxygen"
+  # His photo, in the chair he built: "below" the first section of the front page, or "none".
+  photo = "below"
+  description = "Nathaniel Felleke is a firmware engineer at Samsara. He builds hardware: a volumetric display on an FPGA, a hardware random number generator, a lounge chair. He also flies FPV drones and shoots film."
+  image = "/images/share.jpg"
 
 [menu]
   [[menu.main]]
-    name = "About"
-    url = "/about/"
-  [[menu.main]]
     name = "Projects"
     url = "/projects/"
+    weight = 1
   [[menu.main]]
-    name = "Posts"
-    url = "/posts/"
+    name = "Photos"
+    url = "/posts/film-photography/"
+    weight = 2
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 3
+
+  [[menu.links]]
+    name = "GitHub"
+    url = "https://github.com/NathanielFelleke"
+    weight = 1
+  [[menu.links]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/nathaniel-felleke-280196204/"
+    weight = 2
+  [[menu.links]]
+    name = "YouTube"
+    url = "https://www.youtube.com/@NathanielF"
+    weight = 3
+  [[menu.links]]
+    name = "Hackster"
+    url = "https://www.hackster.io/NathanielF"
+    weight = 4
+  [[menu.links]]
+    name = "Flickr"
+    url = "https://www.flickr.com/photos/nathanielfelleke/"
+    weight = 5
 
 [caches]
 [caches.images]

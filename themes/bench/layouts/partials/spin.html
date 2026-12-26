@@ -1,0 +1,43 @@
+{{/* The display. The first six shapes are the project's own, packed by tools/shapes.mjs; the rest are from tools/objects.mjs.
+     tools/rig.mjs packs the machine from the CAD; rig.js draws it. The still is what you see until then, from tools/still.mjs.
+     It begins with the whole machine. The front page (open) starts its motor (opening, until that is over), says below it why there is a
+     shape, has no step count, and has a button for viewers who want less motion. */}}
+<div class="spin{{ if .open }} opening{{ end }}" data-shapes="/media/shapes.bin" data-rig="/media/rig.bin"{{ if .open }} data-open{{ end }}>
+  <div class="spin-view">
+    <canvas tabindex="0" role="img" aria-label="The spinning display, drawing the Stanford Bunny in dots of light. Drag, or use the arrow keys, to walk around it."></canvas>
+    {{ if not .open }}<p class="spin-count" aria-hidden="true"><i></i>Step <b>0</b><br>of 1,024<br>One turn<br><b>173 ms</b><br>One step<br><b>169 µs</b></p>{{ end }}
+    <p class="spin-score" hidden><span role="status"></span><button type="button" hidden>Play again</button></p>
+    <img class="spin-still" src="/media/machine.webp" width="500" height="900" alt="The machine at rest: a square LED panel on a motor, inside an aluminum frame."{{ if .open }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+    {{ if .open }}<button class="spin-motor" type="button" hidden>Motor on</button>{{ else }}<p class="turn-hint" aria-hidden="true">Drag to turn it</p>{{ end }}
+  </div>
+  {{ if .open }}<p class="spin-why"><span>A flat panel draws slices. <span>Spun fast, they look solid.</span></span> <i class="turn-hint" aria-hidden="true">Drag to turn it</i></p>{{ end }}
+  <div class="spin-pick">
+    <div role="group" aria-label="Draw a shape from the project">
+      <button type="button" data-shape="0" aria-pressed="true">Bunny</button>
+      <button type="button" data-shape="1" aria-pressed="false">TIE Fighter</button>
+      <button type="button" data-shape="2" aria-pressed="false">Darth Vader</button>
+      <button type="button" data-shape="3" aria-pressed="false">Skull</button>
+      <button type="button" data-shape="4" aria-pressed="false">Its own frame</button>
+      <button type="button" data-shape="5" data-kind="box" aria-pressed="false">Ball in a box</button>
+    </div>
+    <div role="group" aria-label="Draw a new shape">
+      <span aria-hidden="true">New:</span>
+      <button type="button" data-shape="0" data-shapes="/media/drone.bin" aria-pressed="false">Drone</button>
+      <button type="button" data-shape="0" data-shapes="/media/camera.bin" aria-pressed="false">Camera</button>
+      <button type="button" data-shape="0" data-shapes="/media/speakers.bin" data-sway aria-pressed="false">Speakers</button>
+      <button type="button" data-shape="0" data-shapes="/media/teapot.bin" data-sway aria-pressed="false">Teapot</button>
+      <button type="button" data-shape="0" data-shapes="/media/digits.bin" data-kind="numbers" aria-pressed="false">Numbers</button>
+      <button type="button" data-shape="5" data-kind="pong" aria-pressed="false">3D Pong</button>
+    </div>
+  </div>
+  <div class="spin-see">
+    <div class="spin-switch" role="group" aria-label="What to look at">
+      <button type="button" data-see="light" aria-pressed="false">Light</button>
+      <button type="button" data-see="machine" aria-pressed="true">Machine</button>
+    </div>
+    <div class="spin-speed">
+      <input id="speed" type="range" min="0" max="100" value="100" aria-label="How fast it spins">
+      <div class="hold-ends" aria-hidden="true"><span>Stopped</span><span>Full speed</span></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+{{/* The lounge chair, put together piece by piece. chair.js draws it; tools/chair-still.mjs takes the picture that shows without it. */}}
+<div class="chair">
+  <div class="chair-view">
+    <img src="/media/chair-still.webp" width="1280" height="832" alt="A drawing of the chair in dots of light: two sides made of arcs, a back and a seat between them, and the supports below." loading="lazy">
+    <canvas tabindex="0" role="img" aria-label="The chair in dots of light, coming together piece by piece. Drag, or use the arrow keys, to walk around it."></canvas>
+  </div>
+  <p class="chair-count" aria-hidden="true"></p>
+  <div class="chair-set spin-speed">
+    <input type="range" min="1" max="12" value="12" aria-label="How many pieces are in place">
+    <div class="hold-ends" aria-hidden="true"><span>One side</span><span>A chair</span></div>
+  </div>
+</div>

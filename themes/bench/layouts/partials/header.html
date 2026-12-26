@@ -1,0 +1,9 @@
+{{ $here := .RelPermalink }}
+<header class="top">
+  <a class="top-name" href="/">{{ .Site.Title }}</a>
+  <nav aria-label="Main">
+    {{ range .Site.Menus.main }}
+    <a href="{{ .URL }}"{{ if eq .URL $here }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+</header>

@@ -1,0 +1,9 @@
+{{/* Plays back the numbers the real circuit made. .numbers is the 1,073 digits in the report's appendix B. */}}
+<div class="press" data-numbers="{{ .numbers }}">
+  <output class="press-digit" aria-live="polite">2</output>
+  <div class="press-side">
+    <div class="press-bits" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+    <button class="press-button" type="button"><span>Press</span></button>
+  </div>
+  <p class="press-count">Number <b>1</b> of 1,073</p>
+</div>

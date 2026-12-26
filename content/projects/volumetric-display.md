@@ -1,51 +1,59 @@
 ---
 title: "FPGA 3Display"
-description: "3D volumetric display using HUB75 LED matrix and FPGA"
-image: "/images/projects/volumetric-display/cover.jpg"
-image_hover: "/images/projects/volumetric-display/cover.gif"
-tags: ["FPGA", "Hardware", "Verilog"]
+description: "A spinning 64×64 LED panel that draws 3D shapes in the air in dots of light, run by an FPGA."
+image: "/images/share.jpg"
+field: "#B8C4AA"
+weight: 1
+top: "turntable"
+lede: "A volumetric display: a flat LED panel spins on a motor, and an FPGA changes the picture as it turns. Your eye adds the slices up into one shape, floating in the frame."
+photo: "/media/turn-full.webp"
+photow: 1080
+photoh: 1440
+object: "shapes"
+objectshape: 1
+objectalt: "A TIE Fighter in dots of light, turning."
 pdf: "/pdfs/FPGA-3Display.pdf"
+pdftext: "Read the project report (PDF, 5.4 MB)"
 ---
-FPGA 3Display is a volumetric display built around a **rotating 64×64 RGB HUB75 LED panel** controlled by a **CMOD A7 FPGA**. As it spins, the system creates 3D images through persistence of vision, letting you see floating forms and animations that appear to hang in midair.  
+I built it in fall 2024 with Liam Kronman and JT Markowitz, as our final project for 6.2050, MIT's Digital Systems Laboratory. We took much of our inspiration from James Brown's volumetric displays. He answered some of our questions before we started, and our setup is very similar to his.
 
-We designed custom SystemVerilog modules to handle real-time rendering, synchronization, and data conversion between Cartesian and cylindrical coordinates. The display is powered through a slip ring, and an infrared break-beam sensor keeps each frame aligned with the rotation.
+## Why cameras miss it
 
-I got to work on this project for my 6.2050 (Digital Systems Laboratory) final project with Liam Kronman and JT Markowitz as collaborators.
+A phone camera is quicker than your eye, so it catches the panel in the middle of a turn. Every frame of our clip shows one flat slice of a TIE Fighter. Above, those frames are sorted by angle. Move the slider and they add up the way they do when you stand in front of it.
 
+![Liam Kronman and Nathaniel at a workbench in safety glasses, wiring the frame that holds the spinning panel.](/media/wiring.webp "Liam, left, and me, wiring the rig.")
 
-## My Role  
-I focused on both the **hardware control** and **mechanical setup**. I wrote the HUB75 driver (`hub75_output.sv`) and the rotational output logic (`rot_frame_buffer_to_hub75.sv`), making sure the display updated cleanly with each rotation. I also worked on stabilizing the spinning rig and wiring the slip ring assembly for reliable power delivery.
+## My part
 
-## System Overview  
-The FPGA drives the LED panel through a modular set of SystemVerilog blocks:
+I wrote the driver for the panel, `hub75_output.sv`, and the module that feeds it, `rot_frame_buffer_to_hub75.sv`. I also joined everyone's modules together, stabilized the spinning rig, and wired the slip ring that carries power to it.
 
-- `hub75_output.sv` – low-level display control using Binary Count Modulation  
-- `frame_manager.sv` – sends voxel data based on rotation angle  
-- `rot_frame_buffer.sv` – manages per-angle frame data  
-- `cartesian_to_cylindrical.sv` – precomputed coordinate mapping  
-- `detect_to_theta.sv` – converts IR sensor timing to angular position  
+An LED on this panel is only ever on or off. To get shades, the driver writes each column three times and holds it longer for the bits that count more. That is Binary Code Modulation: three writes, where ordinary dimming (PWM) would need eight.
 
-These modules run together to stream voxelized 3D data in real time as the display spins.
+## From beam to light
 
+1. **Where is the panel?** An infrared sensor rides on the panel, and once a turn it passes through a beam from the frame. `detect_to_theta.sv` times the gap and splits the turn into 1,024 steps.
+2. **What belongs there?** `rot_frame_buffer.sv` looks up the slice of the shape for that step.
+3. **Which columns?** `rot_frame_buffer_to_hub75.sv` sorts it into the left and right halves of the panel.
+4. **Light.** `hub75_output.sv` sends the colors out and switches the columns on.
 
-## Mechanical Design  
-We 3D-printed a custom mount that holds the FPGA, LED matrix, and slip ring on a motor shaft. The rig includes counterweights to balance rotation and an aluminum extrusion frame to keep everything steady. The IR sensor is fixed on the frame to detect each rotation and sync the visuals.
+Shapes start as ordinary `.OBJ` files. A script turns each one into a 64×64×64 grid of points. A table worked out in advance, `cartesian_to_cylindrical.sv`, turns grid positions into angles and distances from the axis, because that math is painful to do in hardware.
 
+![The display running, seen from close up: a TIE Fighter in dots of light above the metal frame.](/media/ship.webp "Up close, in a single photo.")
 
-## Visuals and Results  
-We rendered shapes like spheres, cubes, and hemispheres, and later added voxelized `.OBJ` models including the **Stanford Bunny**, **TIE Fighter**, **Darth Vader’s helmet**, and **MIT’s Great Dome**. We also implemented a bouncing ball animation inside a 3D box.  
+## The rig
 
-At full speed, the display produces convincing volumetric effects—best seen in person, though we recorded some demo footage below.
+A 3D-printed mount holds the panel, the FPGA and the slip ring on the motor shaft, with washers and nuts as counterweights. The frame is aluminum extrusion. The FPGA is a CMOD A7, picked because it is small enough to ride along and starts up without a computer.
 
+## What it drew
 
-## Reflection  
-This project brought together mechanical design, HDL development, and visualization. Getting the synchronization right between the spinning hardware and the frame timing was the hardest but most rewarding part.  
+First spheres, cubes and hemispheres. Then the Stanford Bunny, a TIE Fighter, Darth Vader's helmet, MIT's Great Dome, a skull, the display's own frame, and a ball bouncing around inside a box. We wanted 3D Pong too, but the slip ring had no wires left for the controls.
 
+Here are six of them again, from the files in [our code](https://github.com/liamkronman/FPGA-3Display). The skull is rebuilt from its points, because the file the chip read isn't there. The drone, the camera, the speakers, the teapot, the numbers and 3D Pong never ran on the real display. They only exist on this site.
 
-## Project Documentation
+The teapot is one I designed and 3D-printed for a class: an assassin's teapot, which pours two different liquids from one spout. A wall inside keeps them apart, and which one comes out depends on which of the two vent holes in the handle you cover.
 
-<div class="pdf-embed-container">
-  <embed src="/pdfs/FPGA-3Display.pdf" type="application/pdf" class="pdf-embed">
-</div>
+Each turn is 1,024 thin columns of light, and each column sits at its own distance from the middle. Slow it down to see the panel lay them out one by one. Machine shows the rig that does it: the frame and the mount come from our CAD files, the rest is modelled from the report and photos.
 
+{{< spin >}}
 
+Getting the spinning hardware and the frame timing to agree was the hardest part, and the most rewarding.

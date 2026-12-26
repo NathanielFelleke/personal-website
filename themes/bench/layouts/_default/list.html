@@ -1,0 +1,19 @@
+{{ define "main" }}
+<h1 class="list-title">{{ .Title }}</h1>
+{{ range $i, $page := .Pages }}
+<a class="row" href="{{ .RelPermalink }}"{{ with .Params.field }} style="--field: {{ . | safeCSS }}"{{ end }}>
+  <img src="{{ .Params.photo }}" width="{{ .Params.photow }}" height="{{ .Params.photoh }}" alt=""{{ if $i }} loading="lazy"{{ else }} fetchpriority="high"{{ end }}{{ with .Params.photopos }} style="object-position: {{ . | safeCSS }}"{{ end }}>
+  <div class="words">
+    <h2>{{ .Title }}</h2>
+    <p>{{ .Description }}</p>
+  </div>
+</a>
+{{ end }}
+<script>{ // the first photo comes first: on a slow line the others would hold it up, so they wait until it is here or somebody scrolls
+  const [first, ...rest] = document.querySelectorAll('.row img'), go = () => rest.forEach(i => { i.src ||= i.dataset.src; });
+  if (first && !first.complete) {
+    rest.forEach(i => { i.dataset.src = i.getAttribute('src'); i.removeAttribute('src'); });
+    for (const e of ['load', 'error']) first.addEventListener(e, go, { once: true }); addEventListener('scroll', go, { once: true });
+  }
+}</script>
+{{ end }}

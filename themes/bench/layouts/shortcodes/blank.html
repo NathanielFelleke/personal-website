@@ -1,0 +1,2 @@
+{{- if hugo.IsProduction }}{{ errorf "%s still has a blank: %s" .Page.File.Path (.Get 0) }}{{ end -}}
+<mark class="blank">{{ .Get 0 }}</mark>

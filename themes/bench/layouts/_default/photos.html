@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article class="photos">
+  <div class="title">
+    <h1>{{ .Params.headline }}</h1>
+    {{ partial "corner.html" . }}
+  </div>
+  <div class="wall">
+    {{ .Content }}
+  </div>
+</article>
+<dialog class="viewer" aria-label="Photo">
+  <img alt="">
+  <p></p>
+  <button type="button" data-go="-1" aria-label="Previous photo">&larr;</button>
+  <button type="button" data-go="1" aria-label="Next photo">&rarr;</button>
+  <button type="button" data-go="0">Close</button>
+</dialog>
+{{ end }}

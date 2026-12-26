@@ -1,0 +1,13 @@
+{{- /* The feeds of the front page, the projects and the posts: a line for each page. Hugo's own would cut the pages off in the middle of a model. */ -}}
+{{- $pages := .Pages }}{{ if .IsHome }}{{ $pages = .Site.RegularPages }}{{ end -}}
+{{ `<?xml version="1.0" encoding="utf-8"?>` | safeHTML }}
+<rss version="2.0">
+<channel>
+<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+<link>{{ .Permalink }}</link>
+<description>{{ .Description | default .Site.Params.description }}</description>
+{{ range $pages }}
+<item><title>{{ .Title }}</title><link>{{ .Permalink }}</link><guid>{{ .Permalink }}</guid><description>{{ .Description }}</description></item>
+{{ end }}
+</channel>
+</rss>

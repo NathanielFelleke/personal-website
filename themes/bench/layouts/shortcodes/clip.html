@@ -1,0 +1,5 @@
+{{/* A short silent clip with its own controls: src, poster, w, h, alt and a caption. */}}
+<figure class="clip">
+  <video src="{{ .Get "src" }}" poster="{{ .Get "poster" }}" width="{{ .Get "w" }}" height="{{ .Get "h" }}" aria-label="{{ .Get "alt" }}" controls muted playsinline preload="none"></video>
+  <figcaption>{{ .Get "caption" }}</figcaption>
+</figure>
