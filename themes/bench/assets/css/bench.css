@@ -229,6 +229,7 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
 /* the score of 3D Pong */
 .spin .spin-score { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: none; min-height: 3.5rem; margin: 0; padding: .35rem var(--pad); font-weight: 700; pointer-events: none; }
 .spin .spin-score[hidden] { display: none; }
+@media (max-width: 375px) { .spin .spin-score { font-size: 1rem; line-height: 1.2; } } /* two lines above the box of the game, also with large letters */
 .spin-score span { flex: 1; display: flex; justify-content: space-between; }
 .spin-score b { font-size: 1.6rem; font-weight: 800; font-stretch: 75%; line-height: 1.2; }
 .spin-score b:first-child { color: #B8C4AA; }
@@ -319,6 +320,7 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
 .panel-pics label:not(.on) img { opacity: .3; }
 .panel-pics [aria-pressed="true"], .panel-pics .on { outline: 5px solid #B8C4AA; outline-offset: -1px; }
 .panel-pics :focus-visible, .panel-pics label:has(:focus-visible) { outline: 4px solid #fff; outline-offset: 3px; }
+@media (max-width: 375px) { .panel-pics label { font-size: 1rem; font-stretch: 75%; } } /* or the word is wider than its frame with large letters */
 .panel-pics input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .panel [data-colors]::after { content: ""; display: block; height: 8px; margin-top: 5px; background: var(--strip); }
 @media (scripting: none) { .panel > :not(noscript) { display: none; } }
