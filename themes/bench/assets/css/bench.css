@@ -103,7 +103,7 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
    header, the rows and his name leave is the machine's. --top is as high as the header, --rest the line below the machine, the rows
    and the name. */
 .thing { --screen: 100svh; --top: 3.555rem; --rest: 15.75rem; --view: min(112vw, var(--screen) - var(--top) - var(--rest)); display: flex; flex-direction: column; min-height: calc(var(--screen) - var(--top)); }
-@media (max-width: 375px) { .thing { --top: 3.42rem; } .thing .spin-see { column-gap: .6rem; } }
+@media (max-width: 375px) { .thing { --top: 3.42rem; } .spin .spin-see { column-gap: .6rem; } }
 @media (min-width: 600px) { .thing { --rest: 20.5rem; } }
 .thing .spin { position: relative; flex: 1; display: flex; flex-direction: column; min-height: calc(var(--view) + 10.25rem); }
 .thing .spin-view { flex: 1; min-height: var(--view); }
@@ -118,8 +118,8 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
 .thing .turn-hint { position: static; padding: 0; background: none; color: #B8C4AA; font-style: normal; transition: opacity .6s, visibility .6s; }
 .opening .spin-speed, .opening .turn-hint { opacity: 0; visibility: hidden; } /* they come when the opening is over; their place is kept */
 .thing .spin-view:has(.spin-score:not([hidden])) + .spin-why, .thing .spin-view:has(.spin-still:not(.gone)) + .spin-why .turn-hint { visibility: hidden; } /* not in a game, and nothing to turn yet */
-.thing .spin-see { flex-wrap: wrap; row-gap: .75rem; } /* for very large letters */
-.thing .hold-ends { white-space: nowrap; }
+.spin .spin-see { flex-wrap: wrap; row-gap: .75rem; } /* with large letters the slider goes below the switch, on every page */
+.spin .hold-ends { gap: .5rem; white-space: nowrap; }
 @media (min-width: 600px) and (min-height: 30.01rem) { /* the shapes in two rows; a phone keeps one that scrolls */
   .thing .spin-pick { flex-direction: column; overflow: visible; --ends: none; }
   .thing .spin-pick::after { content: none; }
