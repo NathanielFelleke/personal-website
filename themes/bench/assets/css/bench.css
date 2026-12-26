@@ -348,6 +348,7 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
 .list-title { padding: 1.5rem var(--pad) .25rem; }
 .row { display: block; background: var(--field); text-decoration: none; }
 .row img { width: 100%; height: 62vw; object-fit: cover; object-position: 50% 70%; }
+.row img:not([src]) { visibility: hidden; } /* it waits for the one above, and would show the sign for a broken picture */
 .row h2 { font-size: clamp(2.4rem, 1.6rem + 3.4vw, 5rem); }
 .row:hover h2 { text-decoration: underline; text-decoration-thickness: .08em; }
 .row:focus-visible { outline-offset: -8px; }
