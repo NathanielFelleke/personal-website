@@ -647,19 +647,26 @@ const site = (() => {
   const swipe = (a, b) => { const x = b.clientX - a.clientX; return Math.abs(x) > Math.max(60, Math.abs(b.clientY - a.clientY)) ? -Math.sign(x) : 0; };
   function viewer(box, root) {
     if (!box.showModal) { box.remove(); return; } // an iPhone from before 2022: the photos stay photos
-    const big = box.querySelector('img'), text = box.querySelector('p');
+    let big = box.querySelector('img'), late; const text = box.querySelector('p');
     const shots = [...root.querySelectorAll('.wall figure')].map(f => ({ img: f.querySelector('img'), text: f.querySelector('figcaption')?.textContent || '' }));
     let at = 0, down = null;
+    const put = (photo, name) => { clearTimeout(late); box.classList.remove('waits'); big.replaceWith(photo); big = photo; text.textContent = name; };
+    // A photo and its name change together. First the one that the page already has, then the big one; until either is there the photo
+    // before it is dim, and the line says that the next one is loading.
     const show = i => {
-      at = (i + shots.length) % shots.length;
-      const { img } = shots[at]; big.src = img.getAttribute('src'); big.alt = img.alt; text.textContent = shots[at].text;
+      const mine = at = (i + shots.length) % shots.length, { img, text: name } = shots[at], full = img.src; let done = false;
+      clearTimeout(late); late = setTimeout(() => { box.classList.add('waits'); text.textContent = 'Loading…'; }, 150);
+      for (const src of new Set([img.naturalWidth ? img.currentSrc : full, full])) {
+        const photo = new Image(); photo.alt = img.alt; photo.decoding = 'sync';
+        photo.onload = photo.onerror = () => { if (mine !== at || done) return; done = src === full; put(photo, name); }; photo.src = src;
+      }
     };
     // In a photo you zoomed into, a finger moves around. The browser does that itself, if it may.
     const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01, fit = () => { box.style.touchAction = zoomed() ? 'auto' : ''; };
     shots.forEach(({ img }, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'open';
       img.replaceWith(b); b.append(img);
-      b.addEventListener('click', () => { show(i); fit(); window.visualViewport?.addEventListener('resize', fit); box.showModal(); });
+      b.addEventListener('click', () => { put(new Image(), ''); show(i); fit(); window.visualViewport?.addEventListener('resize', fit); box.showModal(); });
     });
     box.addEventListener('click', e => { const go = e.target.closest('button')?.dataset.go; if (go === '0') box.close(); else if (go) show(at + +go); });
     box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
