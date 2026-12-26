@@ -376,13 +376,16 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
 .prose figcaption { padding: .7rem var(--pad) 0; font-weight: 500; }
 .prose summary { padding: .6rem 0; font-weight: 700; cursor: pointer; }
 
-.tally-bars { --unit: 1.5px; position: relative; display: grid; grid-template-columns: repeat(8, 1fr); align-items: end; gap: 4px; padding: 0 var(--pad); }
+.tally-bars { --unit: 1.5px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: end; gap: 4px; padding: 0 var(--pad); }
 .tally-bars div { display: grid; text-align: center; font-weight: 700; }
 .tally-bars div::before { content: ""; order: 1; height: calc(var(--n) * var(--unit)); background: var(--ink); }
-.tally-bars b { order: 2; font-size: 1.7rem; font-weight: 800; font-stretch: 75%; }
+.tally-bars b { position: relative; order: 2; font-size: 1.7rem; font-weight: 800; font-stretch: 75%; }
 .tally-bars span { font-size: 1rem; }
-/* 1,073 / 8 = 134 */
-.tally-bars::after { content: ""; position: absolute; left: var(--pad); right: var(--pad); bottom: calc(2.55rem + 134 * var(--unit)); border-top: 4px solid var(--red); }
+/* 1,073 / 8 = 134. The line is measured from the foot of the bars, however large the digits below them are: a piece over each digit, and over half of the gaps beside it */
+.tally-bars b::before { content: ""; position: absolute; inset: auto -2px 100%; margin-bottom: calc(134 * var(--unit)); border-top: 4px solid var(--red); }
+.tally-bars div:first-child b::before { left: 0; }
+.tally-bars div:last-child b::before { right: 0; }
+@media (max-width: 375px) { .tally-bars span { font-stretch: 75%; } }
 
 /* Photo page: rows that fill the width, whatever shapes are in them */
 .wall { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 3rem; }
@@ -486,7 +489,6 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
   .prose .tall figcaption, .prose .clip figcaption { padding-inline: 0; }
   .prose .press .press-digit { font-size: min(20vw, 21rem); }
   .tally-bars { --unit: 2px; }
-  .tally-bars::after { bottom: calc(2.6rem + 134 * var(--unit)); }
 
   .wall { gap: 10px; }
   .wall figure { flex-basis: calc(var(--w) / var(--h) * 21vw); }
