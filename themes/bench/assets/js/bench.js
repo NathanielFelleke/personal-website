@@ -500,10 +500,11 @@ const site = (() => {
   // --- number generator ---
   function press(el) {
     const numbers = el.dataset.numbers, digit = el.querySelector('.press-digit'), bits = [...el.querySelectorAll('i')], count = el.querySelector('b');
-    let n = 0, timers = [];
-    el.querySelector('button').addEventListener('click', () => {
+    let n = 0, timers = [], last = -Infinity; const SHOW = 470; // ms from a press to its number
+    el.querySelector('button').addEventListener('click', e => {
+      const quick = e.timeStamp - last < SHOW; last = e.timeStamp; // pressed again before the number came: from now on each is there at once
       timers.forEach(clearTimeout); n = (n + 1) % numbers.length;
-      const value = +numbers[n], step = calm.matches ? 0 : 130;
+      const value = +numbers[n], step = calm.matches || quick ? 0 : SHOW / 3.6;
       el.classList.add('busy'); bits.forEach(b => b.classList.remove('on'));
       // the first timer to run out catches the highest bit
       timers = bits.map((b, i) => setTimeout(() => b.classList.toggle('on', !!(value >> (2 - i) & 1)), step * (i + 1)));
