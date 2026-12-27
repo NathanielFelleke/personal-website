@@ -65,6 +65,7 @@ const site = (() => {
       setTimeout(() => { if (!el.classList.contains('touched')) target = FULL; }, 2200);
       next();
     };
+    sheet.onerror = () => [grip, el.querySelector('.turn-hint'), hold?.closest('.hold')].forEach(e => e?.remove()); // the photo stays, and nothing that would only seem to work
     sheet.src = file(el.dataset.frames);
 
     let lastX = 0, lastT = 0, throwing = 0, idle;
@@ -91,7 +92,7 @@ const site = (() => {
       e.preventDefault(); el.classList.add('touched'); clearTimeout(idle); speed = target = 0; clock += 120; turn(by); paint();
       if (!calm.matches) idle = setTimeout(() => { target = hold ? N / 5200 : FULL; next(); }, 2500);
     });
-    hold?.addEventListener('input', () => { hold.setAttribute('aria-valuetext', hold.value + ' of ' + N + ' slices'); paint(); });
+    hold?.addEventListener('input', () => { hold.setAttribute('aria-valuetext', hold.value + ' of ' + N + ' slices'); if (sheet.naturalWidth) paint(); });
     new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; last = performance.now(); if (sheet.complete && sheet.naturalWidth && !calm.matches) next(); }).observe(el);
   }
 
