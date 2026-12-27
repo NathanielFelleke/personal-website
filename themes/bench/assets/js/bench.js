@@ -614,8 +614,9 @@ const site = (() => {
     }
     async function take(picture) {
       if (!picture) return;
-      alone = false; clearTimeout(clock);
+      alone = false; clearTimeout(clock); const mine = ++turn;
       const img = new Image(); img.src = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.onerror = () => r('data:,'); f.readAsDataURL(picture); }); // not a blob: address, which a page inside another may not show
+      if (mine !== turn) return; // something else was picked while the file was read
       const mark = () => { press(pics); own.querySelector('img')?.remove(); own.append(img); own.classList.add('on'); img.alt = ''; };
       try { await load(img, 'Your picture', mark); } catch { say('This browser can’t read that file. A JPG or PNG will work.'); }
     }
