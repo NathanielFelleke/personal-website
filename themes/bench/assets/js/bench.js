@@ -423,7 +423,9 @@ const site = (() => {
       if (game) { if (!front) left ||= modes.some(m => m.dataset.see === 'machine' && m.getAttribute('aria-pressed') === 'true'); flip(false); }
       center(b); if (game) canvas.scrollIntoView({ block: 'nearest' }); // now, and not when its file is there: you may have scrolled on
       if (!made.has(b)) made.set(b, make(b));
-      let scene; try { scene = await made.get(b); } catch { b.hidden = true; if (b === on && was && !was.hidden) pick(was); } // its file is missing
+      let scene; try { scene = await made.get(b); } catch { // its file is missing: back to the one before, or to the first
+        b.hidden = true; const back = was && !was.hidden ? was : picks[0]; if (b === on && !back.hidden) { on = null; pick(back); }
+      }
       if (!front && modes[1].getAttribute('aria-pressed') === 'true') await machine; // so that its first picture is the machine, whatever is picked by then
       if (!scene || b !== on) return;
       if (game) { scene.begin(false); set(100); canvas.focus({ preventScroll: true }); }
