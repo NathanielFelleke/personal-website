@@ -5,6 +5,7 @@
 //   it.since(at), rig.FRONT                             the steps since the beam; the angle to stand in front of the machine
 // Lengths are in dots of the panel, 2 mm, and 0, 0, 0 is the middle of the picture.
 // Another machine can be read and painted the same way, as upright.js does: rig.solid(gl, rig.program(gl), PLACE, MOVE, GLOW, url).
+for (const it of [Array, String]) it.prototype.at ??= function (i) { return this[i < 0 ? this.length + i : i]; }; // an iPhone from before 2022 has no at(); this file comes first on every page
 const rig = (() => {
   // MOVE is GLSL with move(q, r), which moves a corner and its normal; GLOW has glow(rgb, tone, back), the light that falls on it.
   const SURFACE = (PLACE, MOVE) => `${PLACE} attribute vec4 b; varying vec3 n, m, o, p; varying vec2 k; ${MOVE}

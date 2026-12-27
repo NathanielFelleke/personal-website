@@ -644,6 +644,7 @@ const site = (() => {
   // Where a finger went from a to b: 1 for the next photo, -1 for the one before, 0 if it moved more up or down, or hardly.
   const swipe = (a, b) => { const x = b.clientX - a.clientX; return Math.abs(x) > Math.max(60, Math.abs(b.clientY - a.clientY)) ? -Math.sign(x) : 0; };
   function viewer(box, root) {
+    if (!box.showModal) { box.remove(); return; } // an iPhone from before 2022: the photos stay photos
     const big = box.querySelector('img'), text = box.querySelector('p');
     const shots = [...root.querySelectorAll('.wall figure')].map(f => ({ img: f.querySelector('img'), text: f.querySelector('figcaption')?.textContent || '' }));
     let at = 0, down = null;
