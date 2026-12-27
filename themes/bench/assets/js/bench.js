@@ -450,9 +450,17 @@ const site = (() => {
     if (opens && on.dataset.kind !== 'pong') screen.open(front && !calm.matches ? course : null); else take();
   }
 
+  // The display in el, or a photo of it without WebGL or without its files. A phone may take the drawing away while you are elsewhere: then
+  // a fresh copy starts in its place. One that is lost twice stays a photo.
+  function live(el, lost = false) {
+    const fresh = el.cloneNode(true), photo = () => { const p = new Image(); p.src = file('/media/ship.webp'); p.alt = 'The display running: a TIE Fighter in dots of light above the metal frame.'; el.replaceChildren(p); };
+    el.querySelector('canvas').addEventListener('webglcontextlost', () => { if (!el.isConnected) return; if (lost) photo(); else { el.replaceWith(fresh); live(fresh, true); } });
+    hint(el); spin(el).catch(photo).finally(() => dispatchEvent(new Event('display'))); // the photos further down the front page wait for this
+  }
+
   // --- the page's own object, turning in the corner by its title ---
   async function corner(el, root) {
-    const screen = display(el.querySelector('canvas'), { wide: 72, high: 84, lift: 8, up: .45 }), { shape } = await pack(el.dataset.shapes);
+    const canvas = el.querySelector('canvas'), screen = display(canvas, { wide: 72, high: 84, lift: 8, up: .45 }); canvas.addEventListener('webglcontextlost', () => { if (canvas.isConnected) el.remove(); }); const { shape } = await pack(el.dataset.shapes);
     const scenes = {}, show = n => screen.show(scenes[n] ??= { parts: [screen.part(shape(n))], sway: 'sway' in el.dataset });
     show(+el.dataset.shape);
     root.querySelector('.press')?.addEventListener('number', e => show(e.detail)); // on that page it is the number itself
@@ -656,10 +664,8 @@ const site = (() => {
     leds: { COVER, LEDS, shrink, luv, dither, lightUp }, // for tools/panel.mjs
     start(root) {
       root.querySelectorAll('.turn').forEach(el => turntable(el, root));
-      root.querySelectorAll('.spin, .piano').forEach(hint);
-      root.querySelectorAll('.spin').forEach(el => spin(el).catch(() => { // no WebGL or no file: the photo
-        const photo = new Image(); photo.src = file('/media/ship.webp'); photo.alt = 'The display running: a TIE Fighter in dots of light above the metal frame.'; el.replaceChildren(photo);
-      }).finally(() => dispatchEvent(new Event('display')))); // the photos further down the front page wait for this
+      root.querySelectorAll('.piano').forEach(hint);
+      root.querySelectorAll('.spin').forEach(el => live(el));
       root.querySelectorAll('.corner').forEach(el => corner(el, root).catch(() => el.remove()));
       root.querySelectorAll('.press').forEach(press);
       root.querySelectorAll('.piano').forEach(el => piano.start(el, file)); // these three are in files of their own, which only the page that has one loads

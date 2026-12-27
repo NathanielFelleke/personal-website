@@ -113,7 +113,9 @@ const chair = (() => {
 
   function start(el) {
     const canvas = el.querySelector('canvas'), slider = el.querySelector('input'), text = el.querySelector('.chair-count'), list = pieces(), N = list.length;
-    let paint; try { paint = drawing(canvas, list); } catch { canvas.remove(); el.querySelector('.chair-set').remove(); text.remove(); return; } // no WebGL: the picture stays
+    const none = () => { canvas.remove(); el.querySelector('.chair-set').remove(); text.remove(); el.classList.remove('on'); }; // the picture stays
+    let paint; try { paint = drawing(canvas, list); } catch { none(); return; } // no WebGL
+    canvas.addEventListener('webglcontextlost', () => { if (canvas.isConnected) none(); }); // a phone took the drawing away
     el.classList.add('on');
     let az = .62, tilt = .34, drift = 0, held = null, done = calm.matches ? N : 1, seen = false, begun = calm.matches, sway = 0, last = 0, frame = 0, x = 0, y = 0;
     const say = () => { const n = +slider.value; text.innerHTML = `<b>${n}</b> of ${N} pieces<br>${list[n - 1].name}`; slider.setAttribute('aria-valuetext', `${n} of ${N} pieces, the last one ${list[n - 1].name}`); };
