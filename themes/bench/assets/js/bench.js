@@ -422,14 +422,14 @@ const site = (() => {
     const kinds = { box, numbers, pong: table }, made = new Map();
     const make = async ({ dataset: d }) => { const it = await pack(d.shapes ?? el.dataset.shapes); return kinds[d.kind]?.(it) ?? { parts: [screen.part(it.shape(+d.shape))], sway: 'sway' in d }; };
 
-    let on = null, tap = 0, left = false, wake = () => {}; // tap: how many shapes have been picked, and only the last pick is drawn; left: 3D Pong took you away from the machine, so the next shape brings you back; wake: a shape that waits for the machine looks again
+    let on = null, tap = 0, left = false, wake = () => {}; // tap: how many shapes have been picked, and only the last pick is drawn; left: 3D Pong took you away from the machine, so the next shape brings you back, on the front page only if you had asked for the machine and Pong has not been shown; wake: a shape that waits for the machine looks again
     async function pick(b) {
       if (b === on) return;
       const was = on, mine = ++tap; on = b; picks.forEach(o => o.setAttribute('aria-pressed', o === b));
       const game = b.dataset.kind === 'pong', hands = screen.hands(), focus = document.activeElement; score.hidden = !game; canvas.classList.remove('playing');
       describe(); modes.forEach(m => { m.disabled = game && m.dataset.see === 'machine'; });
       // All that a tap sets it sets now, and not when a file is there: by then you may have moved the slider, or scrolled on.
-      if (game) { if (!front) left ||= whole(); set(100); look(false); } // a game is played up close, at full speed
+      if (game) { left ||= whole() && (asked || !front); set(100); look(false); } // a game is played up close, at full speed
       else if (left && !live) { left = false; look(true); }
       center(b); if (game) canvas.scrollIntoView({ block: 'nearest' });
       if (!made.has(b)) made.set(b, make(b));
@@ -443,7 +443,7 @@ const site = (() => {
         if (mine !== tap) return;
         live = true; tell();
       }
-      if (game) { scene.begin(false); if (document.activeElement === focus) canvas.focus({ preventScroll: true }); }
+      if (game) { if (front) left = false; scene.begin(false); if (document.activeElement === focus) canvas.focus({ preventScroll: true }); }
       screen.show(scene, hands); requestAnimationFrame(() => requestAnimationFrame(() => still.classList.add('gone'))); // once the display has painted, which takes a slow phone a moment
       if (left && !game) { left = false; look(true); }
     }
@@ -462,7 +462,7 @@ const site = (() => {
     matchMedia(calm.media).addEventListener?.('change', () => { if (calm.matches) { bring(); if (runs) rest(); } screen.next(); });
 
     const machine = screen.load().then(async () => { if (opens && !calm.matches && !await arrive(canvas) && opens) light(); }, // further down the page: the display runs, as after the opening
-      () => { modes[0].parentElement.remove(); light(); }).then(() => { there = true; }); // without its file there is the light alone
+      () => { modes[0].parentElement.remove(); left = asked = false; light(); }).then(() => { there = true; }); // without its file there is the light alone
     await shapes; // without them there is nothing to show: the photo
     await machine;
     await (on ? made.get(on).catch(() => {}) : pick(picks[0]));
