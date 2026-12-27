@@ -37,7 +37,7 @@
 
 {{ with .Site.GetPage "/posts/film-photography" }}
 <section class="one-photo">
-  <a href="{{ .RelPermalink }}"><img src="/media/film/night-1.webp" srcset="/media/film/night-1-640.webp 640w, /media/film/night-1.webp 1023w" sizes="(min-width: 900px) 60vw, 100vw" width="1023" height="684" loading="lazy" alt="An old Flying A gas station lit up at night, with a vintage car under its roof."></a>
+  <a href="{{ .RelPermalink }}">{{ partial "photo.html" (dict "of" .Params "alt" "An old Flying A gas station lit up at night, with a vintage car under its roof." "load" "lazy" "at" "" "big" "") }}</a>
   <div class="words">
     <p>{{ .Params.teaser }}</p>
     <p><a class="go" href="{{ .RelPermalink }}">{{ .Params.link }}</a></p>

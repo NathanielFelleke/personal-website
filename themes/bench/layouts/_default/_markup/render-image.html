@@ -1,5 +1,7 @@
 {{- $size := imageConfig (printf "static%s" .Destination) -}}
+{{/* A film photo is there in two sizes, and sizes says which to take, as in photo.html: an upright one stands beside another on a phone, so 640 px are enough there; but not with letters so large that it stands alone, which is where a phone is less than 16rem wide. One that is hardly wider has no copy */}}
+{{- $wide := gt $size.Width $size.Height -}}
 <figure{{ if or (gt $size.Height $size.Width) (gt 1100 $size.Width) }} class="tall"{{ end }} style="--w: {{ $size.Width }}; --h: {{ $size.Height }}">
-  <img src="{{ .Destination }}"{{ if in .Destination "/media/film/" }} srcset="{{ replace .Destination ".webp" "-640.webp" }} 640w, {{ .Destination }} {{ $size.Width }}w" sizes="(min-width: 900px) 50vw, 100vw"{{ end }} width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .Text }}" loading="lazy">
+  <img src="{{ .Destination }}"{{ if and (in .Destination "/media/film/") (gt $size.Width 700) }} srcset="{{ replace .Destination ".webp" (cond $wide "-800.webp" "-640.webp") }} {{ cond $wide 800 640 }}w, {{ .Destination }} {{ $size.Width }}w" sizes="{{ if not $wide }}(min-resolution: 3.01dppx) 300vw, (max-width: 400px) and (min-width: 16rem) 1px, {{ end }}(max-width: 400px) and (max-resolution: 2dppx) 1px, 300vw"{{ end }} width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .Text }}" loading="lazy">
   {{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
 </figure>

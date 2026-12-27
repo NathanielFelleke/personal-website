@@ -9,7 +9,7 @@
       {{ else if eq .Params.top "panel" }}
       {{ partial "panel.html" . }}
       {{ else }}{{ with .Params.photo }}
-      <img src="{{ . }}" width="{{ $.Params.photow }}" height="{{ $.Params.photoh }}" alt="{{ $.Params.photoalt }}">
+      {{ partial "photo.html" (dict "of" $.Params "alt" $.Params.photoalt "load" "" "at" "" "big" $.Params.photopos) }}
       {{ end }}{{ end }}
     </div>
     <p class="lede">{{ .Params.lede }}</p>

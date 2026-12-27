@@ -1,0 +1,6 @@
+{{/* A page's big photo (of: that page's Params), at its top and in the lists. The copy from tools/media.mjs has a pixel for each one of a
+     screen up to 400 wide with two to a point: it is 800 px wide, or 1340 for a photo that fills a box and is cropped (big), since that one is
+     larger than the box. Any other screen gets the whole photo. So sizes doesn't say how wide the photo is, but which of the two to take: 1px
+     the copy, 300vw the whole one; left to itself, Chrome takes the copy also where it is a third too small. tools/photo-check.mjs looks at
+     all of them on many screens. load is lazy or first; at is the part to keep in view. */}}
+<img src="{{ .of.photo }}" srcset="{{ replace .of.photo ".webp" (cond (not .big) "-800.webp" "-1340.webp") }} {{ cond (not .big) 800 1340 }}w, {{ .of.photo }} {{ .of.photow }}w" sizes="(max-width: 400px) and (max-resolution: 2dppx) 1px, 300vw" width="{{ .of.photow }}" height="{{ .of.photoh }}" alt="{{ .alt }}"{{ if eq .load "lazy" }} loading="lazy"{{ end }}{{ if eq .load "first" }} fetchpriority="high"{{ end }}{{ with .at }} style="object-position: {{ . | safeCSS }}"{{ end }}>

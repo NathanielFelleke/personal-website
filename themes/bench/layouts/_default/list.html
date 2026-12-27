@@ -2,18 +2,19 @@
 <h1 class="list-title">{{ .Title }}</h1>
 {{ range $i, $page := .Pages }}
 <a class="row" href="{{ .RelPermalink }}"{{ with .Params.field }} style="--field: {{ . | safeCSS }}"{{ end }}>
-  <img src="{{ .Params.photo }}" width="{{ .Params.photow }}" height="{{ .Params.photoh }}" alt=""{{ if $i }} loading="lazy"{{ else }} fetchpriority="high"{{ end }}{{ with .Params.photopos }} style="object-position: {{ . | safeCSS }}"{{ end }}>
+  {{ partial "photo.html" (dict "of" .Params "alt" "" "load" (cond (eq $i 0) "first" "lazy") "at" .Params.photopos "big" "") }}
   <div class="words">
     <h2>{{ .Title }}</h2>
     <p>{{ .Description }}</p>
   </div>
 </a>
 {{ end }}
-<script>{ // the first photo comes first: on a slow line the others would hold it up, so they wait until it is here or somebody scrolls
-  const [first, ...rest] = document.querySelectorAll('.row img'), go = () => rest.forEach(i => { i.src ||= i.dataset.src; });
+<script>{ // one photo after the other, from the top: on a slow line all at once would hold up the ones you see. Who scrolls gets the rest
+  const [first, ...rest] = document.querySelectorAll('.row img'), come = i => { i.srcset ||= i.dataset.srcset; i.src ||= i.dataset.src; };
+  const next = after => { for (const e of ['load', 'error']) after.addEventListener(e, () => { const i = rest.shift(); if (i) { next(i); come(i); } }, { once: true }); };
   if (first && !first.complete) {
-    rest.forEach(i => { i.dataset.src = i.getAttribute('src'); i.removeAttribute('src'); });
-    for (const e of ['load', 'error']) first.addEventListener(e, go, { once: true }); addEventListener('scroll', go, { once: true });
+    rest.forEach(i => { for (const a of ['src', 'srcset']) { i.dataset[a] = i.getAttribute(a); i.removeAttribute(a); } });
+    next(first); addEventListener('scroll', () => rest.splice(0).forEach(come), { once: true });
   }
 }</script>
 {{ end }}
