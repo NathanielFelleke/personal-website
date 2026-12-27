@@ -23,7 +23,8 @@
   {{ range .Pages }}
   {{ if ne .RelPermalink "/projects/volumetric-display/" }}
   <a class="item" href="{{ .RelPermalink }}">
-    <img src="{{ .Params.photo }}" width="{{ .Params.photow }}" height="{{ .Params.photoh }}" alt="" loading="lazy"{{ with .Params.photopos }} style="object-position: {{ . | safeCSS }}"{{ end }}>
+    {{/* sizes says which of the two to take, 1px the small one and 300vw the whole one: the small one has 360 pixels, enough for a box of 120px with three to a point, or of 180px with two. The box is 6.5rem, 11rem on a desktop, and a rem is more than 16px for who has set larger letters: then 999 times what is too much is more than any photo has. A browser that can't reckon this takes the last one */}}
+    <img src="{{ replace .Params.photo ".webp" "-small.webp" }}" srcset="{{ replace .Params.photo ".webp" "-small.webp" }} {{ if gt .Params.photow .Params.photoh }}{{ div (mul 360 .Params.photow) .Params.photoh }}{{ else }}360{{ end }}w, {{ .Params.photo }} {{ .Params.photow }}w" sizes="(min-resolution: 3.01dppx) 300vw, (min-width: 900px) and (min-resolution: 2.01dppx) 300vw, (min-width: 900px) max(1px, 999 * (11rem - 180px)), max(1px, 999 * (6.5rem - 120px)), 1px" width="{{ .Params.photow }}" height="{{ .Params.photoh }}" alt="" loading="lazy"{{ with .Params.photopos }} style="object-position: {{ . | safeCSS }}"{{ end }}>
     <div>
       <h3>{{ .Title }}</h3>
       <p>{{ .Params.went }}</p>
