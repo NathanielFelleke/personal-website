@@ -57,7 +57,7 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
 }
 .go::after { content: "\00a0\2192"; display: inline-block; text-decoration: none; }
 
-.skip { position: absolute; left: -999px; z-index: 5; padding: .8rem 1.2rem; background: var(--ink); color: #fff; }
+.skip { position: absolute; left: -999px; z-index: 5; padding: .8rem 1.2rem; background: #101014; color: #fff; } /* the photo page's own ink is white */
 .skip:focus { left: 0; top: 0; }
 
 /* What only Nathaniel knows. Pink, so nobody can miss it. */
