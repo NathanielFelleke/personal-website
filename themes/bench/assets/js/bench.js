@@ -226,7 +226,10 @@ const site = (() => {
       }
       paint(); next();
     }
-    const still = () => { frame = 0; if (canvas.isConnected) { settle(1); paint(); } };
+    const still = () => { // one picture, with everything that moved at its end
+      frame = 0; if (!canvas.isConnected) return; if (walk) az = walk[1];
+      walk = course = null; back = aim; wiped = 512; power = 1; through = 0; settle(1); paint(); if (!calm.matches) next();
+    };
     const next = () => { if (frame) return; if (calm.matches && !now?.hold) frame = requestAnimationFrame(still); else if (seen) frame = requestAnimationFrame(tick); }; // a game moves even with reduced motion: it was asked for
 
     let x = 0, y = 0, t = 0;
@@ -342,7 +345,7 @@ const site = (() => {
     // which hint() below says, or pressing Light or Machine before that (take) gives you both at once; the motor still runs up to full
     // speed (runs), where the slider is. Only the slider sets another speed. A tap elsewhere or a scroll changes nothing.
     const front = 'open' in el.dataset; let opens = true, runs = front, ran = 0; slider.value = 100;
-    const bring = () => el.classList.remove('opening'), take = () => { opens = false; bring(); }, set = n => { slider.value = n; slider.dispatchEvent(new Event('input')); }; if (!front || calm.matches) bring();
+    const bring = () => el.classList.remove('opening'), take = () => { opens = false; bring(); }, set = n => { slider.value = n; slider.dispatchEvent(new Event('input')); }; if (!front) bring();
     const course = dt => {
       if (el.classList.contains('touched')) take(); if (!runs) return;
       const now = { ...opening(ran += dt), still: opens }; if (now.over) { runs = false; if (opens) screen.see(false); opens = false; } return now;
@@ -439,15 +442,19 @@ const site = (() => {
       screen.see(all).catch(() => b.parentElement.remove()); if (!all && !on) pick(picks[0]); // the light needs no machine
     }));
 
-    // Less motion asked for: on the front page the panel stands, with one slice lit, until you press the button or move the slider.
-    const button = calm.matches && el.querySelector('.spin-motor'); if (button) { slider.value = 0; button.hidden = false; button.addEventListener('click', () => { set(100); canvas.focus({ preventScroll: true }); }); }
+    // Less motion asked for: on the front page the panel stands, with one slice lit, until you press the button or move the slider. Whoever
+    // asks in the middle of the opening gets that at once, and after it everything stays as it was picked, and stands.
+    const button = el.querySelector('.spin-motor'); button?.addEventListener('click', () => { set(100); canvas.focus({ preventScroll: true }); });
+    const rest = () => { runs = false; bring(); if (front && opens) { slider.value = 0; button.hidden = false; } }; if (calm.matches) rest();
+    let begin = () => {}; // not calm itself hears of it: the display reads that one in every frame, and Chrome then sends it no event
+    matchMedia(calm.media).addEventListener?.('change', () => { if (calm.matches) { bring(); if (runs) { rest(); begin(); } } screen.next(); });
 
     const machine = screen.load().catch(() => { modes[0].parentElement.remove(); take(); }); // without its file there is the light alone
     await shapes; // without them there is nothing to show: the photo
     await machine;
     if (front && !calm.matches && !await arrive(canvas) && opens) { take(); runs = false; flip(false); } // further down the page: the display runs, as after the opening
     await (on ? made.get(on).catch(() => {}) : pick(picks[0]));
-    if (opens && on.dataset.kind !== 'pong') screen.open(front && !calm.matches ? course : null); else take();
+    begin = () => { if (opens && on.dataset.kind !== 'pong') screen.open(front && !calm.matches ? course : null); else take(); }; begin();
   }
 
   // The display in el, or a photo of it without WebGL or without its files. A phone may take the drawing away while you are elsewhere: then
