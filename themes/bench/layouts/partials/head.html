@@ -28,3 +28,5 @@
 {{ partial "script.html" "js/rig.js" }}
 {{ partial "script.html" "js/bench.js" }}
 {{ range .Params.scripts }}{{ partial "script.html" . }}{{ end }}
+{{/* Chrome and Edge make the next page ready, whole, while the pointer rests on its link or a finger comes down on it. For every browser: ahead() in bench.js */}}
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/pdfs/*"}}]},"eagerness":"moderate"}]}</script>

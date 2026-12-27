@@ -641,8 +641,19 @@ const site = (() => {
     box.addEventListener('close', () => { if (box.open) return; window.visualViewport?.removeEventListener('resize', fit); shots[at].img.closest('button').focus(); });
   }
 
+  // --- the next page ---
+  // A browser keeps a page for ten minutes once it was asked for, so the pages are asked for whose links you see: two or three KB each. With
+  // the rules in head.html Chrome and Edge do more, once the pointer rests on a link or a finger comes down on it.
+  function ahead() {
+    if (window.FILES) return;
+    const asked = new Set([location.pathname]), watch = new IntersectionObserver(es => es.forEach(({ isIntersecting, target }) => {
+      const { pathname } = target; if (!isIntersecting || navigator.connection?.saveData) return; watch.unobserve(target); if (asked.has(pathname)) return; asked.add(pathname); fetch(pathname).catch(() => {});
+    }));
+    document.querySelectorAll('a[href^="/"]:not([href^="/pdfs/"])').forEach(a => watch.observe(a));
+  }
+
   return {
-    chip, pong, swipe, motor, opening, blend, rundown,
+    ahead, chip, pong, swipe, motor, opening, blend, rundown,
     leds: { COVER, LEDS, shrink, luv, dither, lightUp }, // for tools/panel.mjs
     start(root) {
       root.querySelectorAll('.turn').forEach(el => turntable(el, root));
@@ -659,4 +670,4 @@ const site = (() => {
     },
   };
 })();
-document.addEventListener('DOMContentLoaded', () => site.start(document));
+document.addEventListener('DOMContentLoaded', () => { site.start(document); addEventListener('load', () => setTimeout(site.ahead, 1500)); }); // ahead: when the page itself has what it needs
