@@ -207,7 +207,7 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
 /* the first moment of the opening, until the display has loaded, in the same place: the picture is 150 by 270 dots, all that display() has in view */
 .spin-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; background: #101014; animation: still .3s .3s backwards; transition: opacity .4s, visibility .4s; }
 .spin-still.gone { opacity: 0; visibility: hidden; animation: none; }
-[data-open]:not(.back) .spin-still { animation: none; transition: none; } /* the front page opens with it, so it is there at once, and the display goes on from it */
+[data-open] .spin-still { animation: none; transition: none; } /* the front page opens with it, so it is there at once, and the display goes on from it */
 .thing .spin-view:has(.spin-still:not(.gone)) canvas { visibility: hidden; } /* still black, or only the outline of the panel */
 @keyframes still { from { opacity: 0; } }
 .spin button, .panel button { min-height: 44px; border: 0; background: none; color: #fff; font: 700 1.05rem/1.1 "Ubuntu Sans derivative Latin", sans-serif; white-space: nowrap; cursor: pointer; }

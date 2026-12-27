@@ -3,9 +3,18 @@
 const site = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const file = path => window.FILES?.[path] ?? path; // the one-file preview keeps its pictures in FILES
-  let first = true; // the first page of the site you see in this tab, the only one that may open with the machine starting up
 
   const center = b => { const row = b.closest('.spin-pick'); row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' }); }; // a pressed button, to the middle of its row
+
+  // Whether you come to this page with thing in view, more than half of it. Reload and Back put you where you were, and the browser has
+  // done that when everything is loaded. A page that it made ready before you tapped the link waits here until you see it. (A page that it
+  // kept, Back finds as you left it: nothing of this runs again.)
+  async function arrive(thing) {
+    if (document.prerendering) await new Promise(r => document.addEventListener('prerenderingchange', r, { once: true }));
+    if (!/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type)) return true;
+    if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', () => setTimeout(r), { once: true }));
+    const r = thing.getBoundingClientRect(); return r.top + r.height / 2 > 0;
+  }
 
   // --- turntable ---
   // The clip of the display, cut into 37 slices of one turn. A slice is lit when the panel passes it and
@@ -139,7 +148,7 @@ const site = (() => {
   // see(true) walks back until the whole machine is in view (rig.js draws it from the file at rig), see(false) walks in
   // again, and tells seen(). open(run) starts with the whole machine; run says how it goes on, and there() hears when you have walked in.
   // watch(step, columns a second) hears where the panel is.
-  function display(canvas, { speed = () => FAST, wide = 80, high = 90, lift = 6.5, up = .3, rig: path, watch, seen: heard, there } = {}) {
+  function display(canvas, { speed = () => FAST, wide = 80, high = 90, lift = 6.5, up: tilt = .3, rig: path, watch, seen: heard, there } = {}) {
     const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
     if (!gl) throw new Error('no WebGL');
     const program = rig.program(gl), dots = program(POINT, DOT), lines = program(POINT, FLAT);
@@ -151,7 +160,7 @@ const site = (() => {
     const ring = part(Array.from({ length: 65 }, (_, i) => [i * 16, 33, -2]).flat()), panel = part([]);
 
     const facing = az => wrap((.6 - az) * 512 / Math.PI); // where the LEDs look at you
-    let az = 4.7, held = null, drift = .35, away = 170, rise = lift; // from there you see the bunny's side
+    let az = 4.7, up = tilt, held = null, drift = .35, away = 170, rise = lift; // from there you see the bunny's side
     let now = null, before = null, at = facing(az), v = SLOW, stop = null, from = 0, wiped = 0, last = 0, frame = 0, seen = true;
     const SIDE = .16; // a little off the front, with the picture clear of the uprights
     let it = null, aim = 0, back = 0, walk = null, sway = 0; // back: 0 the light alone, 1 the whole machine
@@ -243,7 +252,7 @@ const site = (() => {
     };
     const show = scene => {
       if (scene.sway && (!now || calm.matches)) { az = Math.PI / 2 - (calm.matches ? .3 : .7); drift = 0; if (calm.matches) at = facing(az); }
-      before = now; now = scene; from = at % 512; wiped = calm.matches ? 512 : 0; v = Math.min(v, SLOW); held = null; if (scene.hold && aim) see(false); next(); // a game is played up close
+      before = now; now = scene; from = at % 512; wiped = calm.matches ? 512 : 0; v = Math.min(v, SLOW); held = null; if (scene.hold && (aim || wanted)) see(false); next(); // a game is played up close, also when the machine is still on its way
     };
     let coming; const load = () => coming ??= rig(gl, program, PLACE, file(path)).then(r => it = r);
     const step = (from, to) => { const d = (to - from) % (2 * Math.PI); return from + (d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d); }; // the short way round
@@ -328,12 +337,12 @@ const site = (() => {
     const seen = all => { flip(all); el.classList.toggle('whole', all); describe(); }; // the switch, the step count and the picture's description follow what is in view
     const describe = () => canvas.setAttribute('aria-label', `${el.classList.contains('whole') ? 'The whole machine: a motor turns an LED panel inside an aluminum frame' : 'The spinning display'}, drawing ${on?.textContent ?? 'a shape'} in dots of light. Drag, or use the arrow keys, to ${on?.dataset.kind === 'pong' ? 'move your paddle' : 'walk around it'}.`);
     // On the project's own page it starts with the whole machine at full speed, every time, and Light is one tap away.
-    // On the front page the motor starts by itself, once in a tab (opens): the whole machine stands there blank, runs up, holds, and you walk
-    // in. Then the slider comes, and the word that you can turn it (bring). Turning the view, which hint() below says, or pressing Light or
-    // Machine before that (take) gives you both at once; the motor still runs up to full speed (runs), where the slider is. Only the slider
-    // sets another speed. A tap elsewhere or a scroll changes nothing.
-    const front = 'open' in el.dataset, near = front && (first || calm.matches); let opens = near || !front, runs = near, ran = 0; slider.value = 100; if (!opens) { el.classList.add('back'); flip(false); } // its first picture only comes if the display takes long
-    const bring = () => el.classList.remove('opening'), take = () => { opens = false; bring(); }, set = n => { slider.value = n; slider.dispatchEvent(new Event('input')); }; if (!near || calm.matches) bring();
+    // On the front page the motor starts by itself every time the page is loaded and you are at its top (opens): the whole machine stands
+    // there blank, runs up, holds, and you walk in. Then the slider comes, and the word that you can turn it (bring). Turning the view,
+    // which hint() below says, or pressing Light or Machine before that (take) gives you both at once; the motor still runs up to full
+    // speed (runs), where the slider is. Only the slider sets another speed. A tap elsewhere or a scroll changes nothing.
+    const front = 'open' in el.dataset; let opens = true, runs = front, ran = 0; slider.value = 100;
+    const bring = () => el.classList.remove('opening'), take = () => { opens = false; bring(); }, set = n => { slider.value = n; slider.dispatchEvent(new Event('input')); }; if (!front || calm.matches) bring();
     const course = dt => {
       if (el.classList.contains('touched')) take(); if (!runs) return;
       const now = { ...opening(ran += dt), still: opens }; if (now.over) { runs = false; if (opens) screen.see(false); opens = false; } return now;
@@ -411,13 +420,13 @@ const site = (() => {
       const was = on; on = b; picks.forEach(o => o.setAttribute('aria-pressed', o === b));
       const game = b.dataset.kind === 'pong'; score.hidden = !game; canvas.classList.remove('playing');
       describe(); modes.forEach(m => { m.disabled = game && m.dataset.see === 'machine'; });
-      if (game && !front) { left ||= modes.some(m => m.dataset.see === 'machine' && m.getAttribute('aria-pressed') === 'true'); flip(false); }
-      center(b);
+      if (game) { if (!front) left ||= modes.some(m => m.dataset.see === 'machine' && m.getAttribute('aria-pressed') === 'true'); flip(false); }
+      center(b); if (game) canvas.scrollIntoView({ block: 'nearest' }); // now, and not when its file is there: you may have scrolled on
       if (!made.has(b)) made.set(b, make(b));
       let scene; try { scene = await made.get(b); } catch { b.hidden = true; if (b === on && was && !was.hidden) pick(was); } // its file is missing
-      if (!front) await machine; // so that its first picture is the machine, whatever is picked by then
+      if (!front && modes[1].getAttribute('aria-pressed') === 'true') await machine; // so that its first picture is the machine, whatever is picked by then
       if (!scene || b !== on) return;
-      if (game) { scene.begin(false); set(100); canvas.focus({ preventScroll: true }); canvas.scrollIntoView({ block: 'nearest' }); }
+      if (game) { scene.begin(false); set(100); canvas.focus({ preventScroll: true }); }
       screen.show(scene); requestAnimationFrame(() => requestAnimationFrame(() => still.classList.add('gone'))); // once the display has painted, which takes a slow phone a moment
       if (left && !game) { left = false; screen.see(true).catch(() => {}); }
     }
@@ -425,17 +434,18 @@ const site = (() => {
     slider.addEventListener('input', () => { runs = false; if (front) take(); if (button) button.hidden = true; screen.next(); });
     modes.forEach(b => b.addEventListener('click', () => {
       const all = b.dataset.see === 'machine'; take(); opens = all && !front; left = false; flip(all); // at once, though the machine may still have to load
-      screen.see(all).catch(() => b.parentElement.remove());
+      screen.see(all).catch(() => b.parentElement.remove()); if (!all && !on) pick(picks[0]); // the light needs no machine
     }));
 
     // Less motion asked for: on the front page the panel stands, with one slice lit, until you press the button or move the slider.
     const button = calm.matches && el.querySelector('.spin-motor'); if (button) { slider.value = 0; button.hidden = false; button.addEventListener('click', () => { set(100); canvas.focus({ preventScroll: true }); }); }
 
-    const machine = opens && screen.load().catch(() => { modes[0].parentElement.remove(); take(); }); // without its file there is the light alone
+    const machine = screen.load().catch(() => { modes[0].parentElement.remove(); take(); }); // without its file there is the light alone
     await shapes; // without them there is nothing to show: the photo
     await machine;
+    if (front && !calm.matches && !await arrive(canvas) && opens) { take(); runs = false; flip(false); } // further down the page: the display runs, as after the opening
     await (on ? made.get(on).catch(() => {}) : pick(picks[0]));
-    if (opens && on.dataset.kind !== 'pong') screen.open(near && !calm.matches ? course : null); else take();
+    if (opens && on.dataset.kind !== 'pong') screen.open(front && !calm.matches ? course : null); else take();
     if (!front && await machine) addEventListener('pageshow', async e => { // Back brings the page as it was left; the display starts anew
       if (!e.persisted) return; if (on.dataset.kind === 'pong') await pick(picks[0]); set(100); screen.open();
     });
@@ -635,7 +645,6 @@ const site = (() => {
     chip, pong, swipe, motor, opening, blend, rundown,
     leds: { COVER, LEDS, shrink, luv, dither, lightUp }, // for tools/panel.mjs
     start(root) {
-      try { first &&= !sessionStorage.seen; sessionStorage.seen = 1; } catch {} // no storage in a sandbox
       root.querySelectorAll('.turn').forEach(el => turntable(el, root));
       root.querySelectorAll('.spin, .piano').forEach(hint);
       root.querySelectorAll('.spin').forEach(el => spin(el).catch(() => { // no WebGL or no file: the photo
@@ -647,7 +656,6 @@ const site = (() => {
       root.querySelectorAll('.chair').forEach(el => chair.start(el));
       root.querySelectorAll('.panel').forEach(panel);
       root.querySelectorAll('.viewer').forEach(el => viewer(el, root));
-      first = false;
     },
   };
 })();
