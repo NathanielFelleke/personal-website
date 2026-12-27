@@ -15,10 +15,8 @@
 <meta name="theme-color" content="{{ .Params.field | default "#B8C4AA" }}">
 <link rel="icon" href="/images/favicon.svg">
 <link rel="preload" href="/fonts/ubuntu-sans-derivative-latin.woff2" as="font" type="font/woff2" crossorigin>
-{{ $css := resources.Get "css/bench.css" }}
+{{ $css := resources.Get "css/bench.css" | fingerprint "md5" }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-{{ $rig := resources.Get "js/rig.js" }}
-<script src="{{ $rig.RelPermalink }}" defer></script>
-{{ $js := resources.Get "js/bench.js" }}
-<script src="{{ $js.RelPermalink }}" defer></script>
-{{ range .Params.scripts }}{{ $own := resources.Get . }}<script src="{{ $own.RelPermalink }}" defer></script>{{ end }}
+{{ partial "script.html" "js/rig.js" }}
+{{ partial "script.html" "js/bench.js" }}
+{{ range .Params.scripts }}{{ partial "script.html" . }}{{ end }}

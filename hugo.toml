@@ -4,6 +4,8 @@ languageCode = "en-us"
 title = "Nathaniel Felleke"
 theme = "bench"
 enableRobotsTXT = true
+# before/ holds the files of the site before this one. A page that is still open in a browser asks for them.
+staticDir = ["static", "before"]
 # No pages for tags: their old addresses lead to /projects/.
 disableKinds = ["taxonomy", "term"]
 
