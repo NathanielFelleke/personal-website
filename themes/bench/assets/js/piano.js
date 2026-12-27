@@ -212,7 +212,7 @@ const piano = (() => {
       const at = b.getBoundingClientRect().top; see(b.dataset.look); scrollBy({ top: b.getBoundingClientRect().top - at, behavior: 'instant' });
     }));
     canvas.addEventListener('webglcontextlost', () => { if (canvas.isConnected) flat(); });
-    upright(canvas, file(el.dataset.rig)).then(it => { solid = it; show(); if (look !== 'flat') it.look(look); }).catch(flat);
+    (async () => upright(canvas, file(el.dataset.rig)))().then(it => { solid = it; show(); if (look !== 'flat') it.look(look); }).catch(flat); // also when upright.js never came
     // Sound. A tap on Play or on the switch opens it, which is what a phone wants to see before it lets a page be heard. An iPhone is asked
     // in both ways it knows to play with the ring switch off, as a music app does.
     const Audio = window.AudioContext ?? window.webkitAudioContext; if (!Audio || !window.OfflineAudioContext) { loud = false; quiet.disabled = true; quiet.setAttribute('aria-checked', false); quiet.lastChild.textContent = 'This browser can’t make the sound'; }
