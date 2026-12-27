@@ -224,9 +224,9 @@ const piano = (() => {
     quiet.addEventListener('click', () => { loud = !loud; quiet.setAttribute('aria-checked', loud); quiet.lastChild.textContent = loud ? 'Sound on' : 'Sound off'; if (run) loud ? open() : hush(run); });
     // Is it heard? The page can tell that nothing comes out, a second after a note should have sounded; then it says so. A ring switch it can't
     // see, so on an iPhone it says it once anyway, the first time something plays, for ten seconds or until a tap. A tap on the line starts
-    // the sound anew, at the same place in the piece.
+    // the sound anew, at the same place in the piece. With no way to the speaker at all it says so at once.
     function listen(me, t, due) {
-      if (!me.audio) { mute.hidden = true; return; } const wave = listen.wave ??= new Float32Array(1024);
+      if (!me.audio) { mute.hidden = !loud; return; } const wave = listen.wave ??= new Float32Array(1024);
       if (me.audio !== me.known) { me.known = me.audio; me.heard = false; me.since = Math.max(t, due ?? Infinity); }
       if (!me.heard && me.audio.state === 'running') { me.into.meter.getFloatTimeDomainData(wave); me.heard = wave.some(v => Math.abs(v) > 1e-4); }
       const late = t - me.since; if (late > 1000 && me.heard && APPLE && !told) { told = me.telling = true; try { sessionStorage.ring = 1; } catch {} } // no storage in a sandbox
