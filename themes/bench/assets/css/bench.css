@@ -2,8 +2,8 @@
    Every other color comes from the photos. */
 @font-face {
   font-family: "Ubuntu Sans derivative Latin";
-  src: url("/fonts/ubuntu-sans-derivative-latin.woff2") format("woff2");
-  font-weight: 100 800;
+  src: url("/fonts/ubuntu-sans-derivative-latin-400-800.woff2") format("woff2");
+  font-weight: 400 800;
   font-stretch: 75% 100%;
   font-display: swap;
 }
