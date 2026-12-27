@@ -1,2 +1,2 @@
-{{/* A script of the theme. A sum of what it holds is in its name, so each version has a name of its own: rig.js and bench.js belong together, and no browser gets one of today with one of yesterday. */}}
-{{ $file := resources.Get . | fingerprint "md5" }}<script src="{{ $file.RelPermalink }}" defer></script>
+{{/* A script of the theme, without its comments and spaces. A sum of what it holds is in its name, so each version has a name of its own: rig.js and bench.js belong together, and no browser gets one of today with one of yesterday. */}}
+{{ $file := resources.Get . | minify | fingerprint "md5" }}<script src="{{ $file.RelPermalink }}" defer></script>
