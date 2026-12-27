@@ -448,9 +448,6 @@ const site = (() => {
     if (front && !calm.matches && !await arrive(canvas) && opens) { take(); runs = false; flip(false); } // further down the page: the display runs, as after the opening
     await (on ? made.get(on).catch(() => {}) : pick(picks[0]));
     if (opens && on.dataset.kind !== 'pong') screen.open(front && !calm.matches ? course : null); else take();
-    if (!front && await machine) addEventListener('pageshow', async e => { // Back brings the page as it was left; the display starts anew
-      if (!e.persisted) return; if (on.dataset.kind === 'pong') await pick(picks[0]); set(100); screen.open();
-    });
   }
 
   // --- the page's own object, turning in the corner by its title ---
