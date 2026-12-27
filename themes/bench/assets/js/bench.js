@@ -477,10 +477,10 @@ const site = (() => {
 
   // --- the page's own object, turning in the corner by its title ---
   async function corner(el, root) {
-    const canvas = el.querySelector('canvas'), screen = display(canvas, { wide: 72, high: 84, lift: 8, up: .45 }); canvas.addEventListener('webglcontextlost', () => { if (canvas.isConnected) el.remove(); }); const { shape } = await pack(el.dataset.shapes);
-    const scenes = {}, show = n => screen.show(scenes[n] ??= { parts: [screen.part(shape(n))], sway: 'sway' in el.dataset });
-    show(+el.dataset.shape);
-    root.querySelector('.press')?.addEventListener('number', e => show(e.detail)); // on that page it is the number itself
+    const canvas = el.querySelector('canvas'), screen = display(canvas, { wide: 72, high: 84, lift: 8, up: .45 }); canvas.addEventListener('webglcontextlost', () => { if (canvas.isConnected) el.remove(); });
+    let now = +el.dataset.shape, show = () => {}; root.querySelector('.press')?.addEventListener('number', e => { now = e.detail; show(); }); // on that page it is the number itself, also one that was pressed while the shapes still loaded
+    const { shape } = await pack(el.dataset.shapes), scenes = {};
+    show = () => screen.show(scenes[now] ??= { parts: [screen.part(shape(now))], sway: 'sway' in el.dataset }); show();
   }
 
   // What the chip knows (hdl/detect_to_theta.sv): the time of the last turn, a 1,024th of it for each step, and the step.
