@@ -667,7 +667,7 @@ const site = (() => {
   }
 
   // --- the next page ---
-  // A browser keeps a page for ten minutes once it was asked for, so the pages are asked for whose links you see: two or three KB each. With
+  // A browser keeps a page for ten minutes once it was asked for, so the pages are asked for whose links you see: ten KB each. With
   // the rules in head.html Chrome and Edge do more, once the pointer rests on a link or a finger comes down on it.
   function ahead() {
     if (window.FILES) return;
