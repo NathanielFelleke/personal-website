@@ -312,7 +312,7 @@ a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle
 .panel-look { display: block; margin: 0 auto; padding: 0; touch-action: manipulation; }
 .panel-look:focus-visible { outline-offset: -4px; }
 .panel p { margin: 0; padding: .5rem var(--pad) .75rem; }
-.panel-pics { display: grid; grid-template-columns: repeat(5, minmax(0, 7rem)); gap: .5rem; padding: 0 var(--pad); }
+.panel-pics { display: grid; grid-template-columns: repeat(5, minmax(0, min(7rem, 140px))); /* the photos have 424 pixels: enough for that with three to a point */ gap: .5rem; padding: 0 var(--pad); }
 .panel-pics > * { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 0; font-weight: 700; cursor: pointer; }
 .panel-pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .panel-pics label:not(.on) { outline: 2px dashed #fff; outline-offset: -2px; }
