@@ -2,7 +2,7 @@
 // packs it from the team's CAD. display() in bench.js draws the dots and calls draw() here; both share one canvas.
 //   const it = await rig(gl, program, PLACE, url)       PLACE is the GLSL that puts a point on the screen
 //   it.draw(state, light)                               light(gain) draws the dots, and is called from here
-//   it.front, it.since(at)                              the angle to stand in front of it; the steps since the beam
+//   it.since(at), rig.FRONT                             the steps since the beam; the angle to stand in front of the machine
 // Lengths are in dots of the panel, 2 mm, and 0, 0, 0 is the middle of the picture.
 // Another machine can be read and painted the same way, as upright.js does: rig.solid(gl, rig.program(gl), PLACE, MOVE, GLOW, url).
 const rig = (() => {
@@ -103,7 +103,7 @@ const rig = (() => {
       gl.disable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE);
     }
     const since = at => (at - AT + 1024) % 1024;
-    return { draw, since, front: -yaw };
+    return { draw, since };
   }
   // Compiles a vertex and a fragment shader: p.use makes it the one that draws, p.name is where its uniform is.
   const program = gl => (v, f) => {
@@ -112,5 +112,5 @@ const rig = (() => {
     gl.bindAttribLocation(p, 0, 'a'); gl.bindAttribLocation(p, 1, 'b'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     return new Proxy({}, { get: (c, n) => n === 'use' ? gl.useProgram(p) : c[n] ??= gl.getUniformLocation(p, n) });
   };
-  return Object.assign(machine, { solid, program });
+  return Object.assign(machine, { solid, program, FRONT: -1.7 }); // -yaw, known before the file is there (tools/preview.test.mjs compares)
 })();

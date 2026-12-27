@@ -145,10 +145,12 @@ const site = (() => {
   // went by; with sway it swings either side of its front instead of going round; hold, if there, is where the camera stays.
   // wide, high and lift frame the canvas, in dots. speed(s) says how many columns a second the motor makes, s seconds after it was
   // last asked. At 0 the panel runs down and stands with its LEDs towards you, and the slice it stands on stays lit.
-  // see(true) walks back until the whole machine is in view (rig.js draws it from the file at rig), see(false) walks in
-  // again, and tells seen(). open(run) starts with the whole machine; run says how it goes on, and there() hears when you have walked in.
+  // With rig, the file from which rig.js draws the machine, it begins in front of the whole machine, and see(false) and see(true) walk in and
+  // back again. run(dt), if there is one, is the opening: what it says goes on until it says nothing, and there() hears when you have walked in.
+  // All of that is so from the start, before any file is there. A file that comes late only adds what it holds: where you stand, how
+  // fast it turns and what is in view belong to whoever looks, and nothing here changes them because something has loaded.
   // watch(step, columns a second) hears where the panel is.
-  function display(canvas, { speed = () => FAST, wide = 80, high = 90, lift = 6.5, up: tilt = .3, rig: path, watch, seen: heard, there } = {}) {
+  function display(canvas, { speed = () => FAST, wide = 80, high = 90, lift = 6.5, up: tilt = .3, rig: path, run, watch, there } = {}) {
     const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
     if (!gl) throw new Error('no WebGL');
     const program = rig.program(gl), dots = program(POINT, DOT), lines = program(POINT, FLAT);
@@ -160,11 +162,11 @@ const site = (() => {
     const ring = part(Array.from({ length: 65 }, (_, i) => [i * 16, 33, -2]).flat()), panel = part([]);
 
     const facing = az => wrap((.6 - az) * 512 / Math.PI); // where the LEDs look at you
-    let az = 4.7, up = tilt, held = null, drift = .35, away = 170, rise = lift; // from there you see the bunny's side
+    const FRONT = rig.FRONT + .16; // a little off the front, with the picture clear of the uprights
+    let az = path ? FRONT : 4.7, up = tilt, held = null, hands = 0, drift = path ? 0 : .35, away = 170, rise = lift; // from there you see the bunny's side; hands: how often you have turned it
     let now = null, before = null, at = facing(az), v = SLOW, stop = null, from = 0, wiped = 0, last = 0, frame = 0, seen = true;
-    const SIDE = .16; // a little off the front, with the picture clear of the uprights
-    let it = null, aim = 0, back = 0, walk = null, sway = 0; // back: 0 the light alone, 1 the whole machine
-    let course = null, into = false, power = 1, through = 0; // the opening, while it runs; into: until you have walked in, too; power: how bright the dots are; through: 1 when its light shows through the back of the panel. The real one would hide it, and the slices would stand still for half a turn
+    let it = null, aim = path ? 1 : 0, back = aim, walk = null, sway = 0; // back: 0 the light alone, 1 the whole machine. aim: what you want to see. walk: where you came from, or true while the machine you want has yet to come
+    let course = run, into = !!run, power = 1, through = 0; // the opening, while it runs; into: until you have walked in, too; power: how bright the dots are; through: 1 when its light shows through the back of the panel. The real one would hide it, and the slices would stand still for half a turn
 
     function paint() {
       if (calm.matches) v = speed(); // no movement, but the slider still shows single slices or the whole shape
@@ -206,36 +208,37 @@ const site = (() => {
       frame = 0;
       if (!canvas.isConnected) { gl.getExtension('WEBGL_lose_context')?.loseContext(); return; }
       const dt = Math.min(course ? .2 : .05, (time - last) / 1000 || .016); last = time; // the opening goes by the clock, so a slow phone doesn't take longer
-      const lead = course?.(dt); if (!lead) course = null; through = lead ? lead.through : through * Math.exp(-dt / .4); power = lead ? lead.power : Math.min(1, power + dt / .3);
+      const lead = course?.(dt), to = it ? aim : 0; if (!lead) course = null; through = lead ? lead.through : through * Math.exp(-dt / .4); power = lead ? lead.power : Math.min(1, power + dt / .3);
       const drawn = wiped === 512, goal = lead ? motor(lead.n) : drawn ? speed() : Math.max(SLOW, speed());
-      back = Math.max(0, Math.min(1, back + Math.sign(aim - back) * Math.min(Math.abs(aim - back), dt / 1.2)));
-      if (into && !course && back === aim) { into = false; there?.(); }
-      if (walk) { const s = 1 - Math.abs(aim - back), q = (s - walk[2]) / (1 - walk[2]), e = q * q * (3 - 2 * q); az = walk[0] + (walk[1] - walk[0]) * e; if (s === 1) walk = null; }
+      if (walk === true && it) { stop = null; drift = sway = 0; const by = (FRONT - az) % (2 * Math.PI); walk = [az, Math.abs(by) > Math.PI ? by - Math.sign(by) * 2 * Math.PI : by, back]; } // the short way round
+      back = Math.max(0, Math.min(1, back + Math.sign(to - back) * Math.min(Math.abs(to - back), dt / 1.2)));
+      if (into && !course && back === to) { into = false; there?.(); }
+      if (walk?.length) { const q = 1 - (1 - back) / (1 - walk[2] || 1); az = walk[0] + walk[1] * q * q * (3 - 2 * q); if (back === 1) walk = null; }
       let by;
       if (goal) { stop = null; v = Math.max(CRAWL, v); v *= Math.exp(Math.log(goal / v) * Math.min(1, dt / (lead && drawn ? .05 : .45))); by = v * dt; }
       else if (lead) by = v = 0;
-      else { stop ??= { t: 0, gone: rundown(at, v, facing(walk ? walk[1] : az + drift * 1.2)) }; by = stop.gone(stop.t + dt) - stop.gone(stop.t); stop.t += dt; v = by / dt; }
+      else { stop ??= { t: 0, gone: rundown(at, v, facing(walk?.length ? FRONT : az + drift * 1.2)) }; by = stop.gone(stop.t + dt) - stop.gone(stop.t); stop.t += dt; v = by / dt; }
       at = wrap(at + by); wiped = Math.min(512, wiped + by); if (wiped >= 512) now?.turn?.(by / 1024, dt);
       settle(calm.matches ? 1 : 1 - Math.exp(-dt * 4));
-      if (held === null && !walk && !now?.hold) {
+      if (held === null && !walk?.length && !now?.hold) {
         const off = az - Math.PI / 2, front = Math.cos(off), side = Math.sin(off), K = .5; // a pendulum that settles at .7 either way, and hurries round from the back
         if (lead?.still) drift = 0; // one thing at a time: you stand still until you walk in
-        else if (aim || stop) { sway += dt; drift += (.05 * Math.cos(sway * .35) - drift) * Math.min(1, dt / 1.2); } // the machine stays in front of you, and so does a panel that stands
+        else if (to || stop) { sway += dt; drift += (.05 * Math.cos(sway * .35) - drift) * Math.min(1, dt / 1.2); } // the machine stays in front of you, and so does a panel that stands
         else drift += now?.sway ? (drift * (K * (Math.max(0, front) - Math.cos(.7)) - drift * drift / 2) - K * (front < 0 ? Math.sign(side) || 1 : side)) * dt : (.35 - drift) * Math.min(1, dt / 1.2);
         az += drift * dt;
       }
       paint(); next();
     }
     const still = () => { // one picture, with everything that moved at its end
-      frame = 0; if (!canvas.isConnected) return; if (walk) az = walk[1];
-      walk = course = null; back = aim; wiped = 512; power = 1; through = 0; settle(1); paint(); if (!calm.matches) next();
+      frame = 0; if (!canvas.isConnected) return; if (walk && it) { az = FRONT; walk = null; at = facing(az); } // it may stand with its back to where you go
+      if (course) at = facing(az); course = null; into = false; back = it ? aim : 0; wiped = 512; power = 1; through = 0; settle(1); paint(); if (!calm.matches) next();
     };
-    const next = () => { if (frame) return; if (calm.matches && !now?.hold) frame = requestAnimationFrame(still); else if (seen) frame = requestAnimationFrame(tick); }; // a game moves even with reduced motion: it was asked for
+    const next = () => { if (frame || path && !now) return; if (calm.matches && !now?.hold) frame = requestAnimationFrame(still); else if (seen) frame = requestAnimationFrame(tick); }; // a game moves even with reduced motion: it was asked for
 
     let x = 0, y = 0, t = 0;
     canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); if (now?.hold) return; held = e.pointerId; x = e.clientX; y = e.clientY; t = e.timeStamp; drift = 0; walk = null; });
     canvas.addEventListener('pointermove', e => {
-      if (held !== e.pointerId) return;
+      if (held !== e.pointerId) return; hands++;
       const by = (e.clientX - x) / canvas.clientWidth * 4.5; az += by; drift = drift * .6 + by / Math.max(.004, (e.timeStamp - t) / 1000) * .4;
       if (e.pointerType === 'mouse') up = Math.max(-.1, Math.min(1.3, up + (e.clientY - y) / canvas.clientHeight * 2.5));
       x = e.clientX; y = e.clientY; t = e.timeStamp; next();
@@ -244,7 +247,7 @@ const site = (() => {
     canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
     canvas.addEventListener('keydown', e => {
       const k = { ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, .12], ArrowDown: [0, -.12] }[e.key]; if (!k || now?.hold) return;
-      e.preventDefault(); az += k[0]; up = Math.max(-.1, Math.min(1.3, up + k[1])); next();
+      e.preventDefault(); hands++; walk = null; az += k[0]; up = Math.max(-.1, Math.min(1.3, up + k[1])); next();
     });
     new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; last = performance.now(); if (seen) next(); }).observe(canvas);
     new ResizeObserver(next).observe(canvas);
@@ -253,22 +256,19 @@ const site = (() => {
       const r = canvas.getBoundingClientRect(), px = Math.min(r.width / wide, r.height / high) / (1 - 22 / away);
       return [32 + (e.clientX - r.x - r.width / 2) / px, 32 - (e.clientY - r.y - r.height / 2) / px - rise * (1 - 22 / away) + 22 * Math.sin(up)];
     };
-    const show = scene => {
-      if (scene.sway && (!now || calm.matches)) { az = Math.PI / 2 - (calm.matches ? .3 : .7); drift = 0; if (calm.matches) at = facing(az); }
-      before = now; now = scene; from = at % 512; wiped = calm.matches ? 512 : 0; v = Math.min(v, SLOW); held = null; if (scene.hold && (aim || wanted)) see(false); next(); // a game is played up close, also when the machine is still on its way
+    // The first scene is all there at once when it stands in the machine, and turns as the slider says; without the machine it is the light
+    // alone. since is how often you had turned the display when you picked the scene: who has turned it after that keeps the view.
+    const show = (scene, since = hands) => {
+      const whole = path && !now && it && aim; if (path && !now) { drift = 0; if (whole) { back = 1; walk = null; at = facing(az); last = performance.now(); } else { back = 0; course = null; } }
+      if (scene.sway && !whole && (calm.matches ? since === hands : !now && !hands)) { az = Math.PI / 2 - (calm.matches ? .3 : .7); drift = 0; if (calm.matches) at = facing(az); }
+      from = at % 512; wiped = calm.matches || whole ? 512 : 0; v = whole ? speed() : Math.min(now ? v : SLOW, SLOW); if (scene.hold) held = null; before = now; now = scene; next();
     };
-    let coming; const load = () => coming ??= rig(gl, program, PLACE, file(path)).then(r => it = r);
-    const step = (from, to) => { const d = (to - from) % (2 * Math.PI); return from + (d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d); }; // the short way round
-    let wanted; async function see(all) {
-      wanted = all; if (all) await load(); if (wanted !== all) return; // changed your mind while it loaded
-      aim = all ? 1 : 0; heard?.(all); if (all) stop = null; // it may stand with its back to where you go
-      if (calm.matches) { back = aim; if (all) at = facing(az = it.front + SIDE); } else if (all && back < 1) { walk = [az, step(az, it.front + SIDE), back]; drift = sway = 0; }
+    const load = () => rig(gl, program, PLACE, file(path)).then(r => { it = r; if (aim) next(); });
+    function see(all) {
+      aim = all ? 1 : 0; walk = all && (calm.matches || !now || back < 1) || null; // waits for the machine; whoever turns the display before that keeps the view
       next();
     }
-    function open(run) { // run(dt) says what opening() does, and whether you stand still, or nothing, and it is over. Without run the motor has its speed at once
-      course = run; power = run ? 0 : 1; into = true; aim = back = 1; wiped = 512; v = run ? 0 : speed(); az = it.front + SIDE; at = facing(az); drift = sway = 0; last = performance.now(); heard?.(true); next();
-    }
-    return { part, show, next, spot, load, see, open };
+    return { part, show, next, spot, load, see, hands: () => hands };
   }
 
   // Where the chip puts a point of the 64×64×64 grid, from its two tables (hdl/cartesian_to_cylindrical.sv): column() is the
@@ -337,20 +337,24 @@ const site = (() => {
     const canvas = el.querySelector('canvas'), still = el.querySelector('.spin-still'), slider = el.querySelector('#speed'), picks = [...el.querySelectorAll('[data-shape]')], score = el.querySelector('.spin-score'), again = score.querySelector('button');
     const modes = [...el.querySelectorAll('[data-see]')], flip = all => modes.forEach(o => o.setAttribute('aria-pressed', (o.dataset.see === 'machine') === all));
     const count = el.querySelector('.spin-count'); // the front page has none
-    const seen = all => { flip(all); el.classList.toggle('whole', all); describe(); }; // the switch, the step count and the picture's description follow what is in view
+    const whole = () => modes[1].getAttribute('aria-pressed') === 'true', tell = () => { el.classList.toggle('whole', live && whole()); describe(); }; // the step count and the picture's description follow the switch
+    const look = all => { flip(all); tell(); screen.see(all); };
     const describe = () => canvas.setAttribute('aria-label', `${el.classList.contains('whole') ? 'The whole machine: a motor turns an LED panel inside an aluminum frame' : 'The spinning display'}, drawing ${on?.textContent ?? 'a shape'} in dots of light. Drag, or use the arrow keys, to ${on?.dataset.kind === 'pong' ? 'move your paddle' : 'walk around it'}.`);
     // On the project's own page it starts with the whole machine at full speed, every time, and Light is one tap away.
     // On the front page the motor starts by itself every time the page is loaded and you are at its top (opens): the whole machine stands
     // there blank, runs up, holds, and you walk in. Then the slider comes, and the word that you can turn it (bring). Turning the view,
     // which hint() below says, or pressing Light or Machine before that (take) gives you both at once; the motor still runs up to full
     // speed (runs), where the slider is. Only the slider sets another speed. A tap elsewhere or a scroll changes nothing.
-    const front = 'open' in el.dataset; let opens = true, runs = front, ran = 0; slider.value = 100;
+    // A shape you pick before the machine is there shows at once, alone (light), whatever you have tapped before it. You have begun then, and
+    // the machine only comes with its button; if you have pressed that already (asked), you walk to the machine when it is there.
+    const front = 'open' in el.dataset; let opens = front, runs = front, ran = 0, there = false, live = false, asked = false; slider.value = 100; // there: the machine has loaded, or never will; live: the display shows something
     const bring = () => el.classList.remove('opening'), take = () => { opens = false; bring(); }, set = n => { slider.value = n; slider.dispatchEvent(new Event('input')); }; if (!front) bring();
+    const light = () => { take(); runs = false; look(false); };
     const course = dt => {
       if (el.classList.contains('touched')) take(); if (!runs) return;
-      const now = { ...opening(ran += dt), still: opens }; if (now.over) { runs = false; if (opens) screen.see(false); opens = false; } return now;
+      const now = { ...opening(ran += dt), still: opens }; if (now.over) { runs = false; if (opens) look(false); opens = false; } return now;
     };
-    const screen = display(canvas, { speed: () => motor(slider.value), rig: el.dataset.rig, watch: count && counter(count), seen, there: bring });
+    const screen = display(canvas, { speed: () => motor(slider.value), rig: el.dataset.rig, run: front && !calm.matches ? course : null, watch: count && counter(count), there: bring });
     const shapes = pack(el.dataset.shapes);
 
     // The team's ball: 389 points that move one step each way every turn and head back past 14 and 50 (hdl/ball_simulation.sv and draw_ball.sv).
@@ -417,44 +421,50 @@ const site = (() => {
     const kinds = { box, numbers, pong: table }, made = new Map();
     const make = async ({ dataset: d }) => { const it = await pack(d.shapes ?? el.dataset.shapes); return kinds[d.kind]?.(it) ?? { parts: [screen.part(it.shape(+d.shape))], sway: 'sway' in d }; };
 
-    let on = null, left = false; // left: 3D Pong took you away from the machine, so the next shape brings you back
+    let on = null, tap = 0, left = false, wake = () => {}; // tap: how many shapes have been picked, and only the last pick is drawn; left: 3D Pong took you away from the machine, so the next shape brings you back; wake: a shape that waits for the machine looks again
     async function pick(b) {
       if (b === on) return;
-      const was = on; on = b; picks.forEach(o => o.setAttribute('aria-pressed', o === b));
-      const game = b.dataset.kind === 'pong'; score.hidden = !game; canvas.classList.remove('playing');
+      const was = on, mine = ++tap; on = b; picks.forEach(o => o.setAttribute('aria-pressed', o === b));
+      const game = b.dataset.kind === 'pong', hands = screen.hands(), focus = document.activeElement; score.hidden = !game; canvas.classList.remove('playing');
       describe(); modes.forEach(m => { m.disabled = game && m.dataset.see === 'machine'; });
-      if (game) { if (!front) left ||= modes.some(m => m.dataset.see === 'machine' && m.getAttribute('aria-pressed') === 'true'); flip(false); }
-      center(b); if (game) canvas.scrollIntoView({ block: 'nearest' }); // now, and not when its file is there: you may have scrolled on
+      // All that a tap sets it sets now, and not when a file is there: by then you may have moved the slider, or scrolled on.
+      if (game) { if (!front) left ||= whole(); set(100); look(false); } // a game is played up close, at full speed
+      else if (left && !live) { left = false; look(true); }
+      center(b); if (game) canvas.scrollIntoView({ block: 'nearest' });
       if (!made.has(b)) made.set(b, make(b));
       let scene; try { scene = await made.get(b); } catch { // its file is missing: back to the one before, or to the first
-        b.hidden = true; const back = was && !was.hidden ? was : picks[0]; if (b === on && !back.hidden) { on = null; pick(back); }
+        b.hidden = true; const back = was && !was.hidden ? was : picks[0]; if (mine === tap && !back.hidden) { on = null; pick(back); }
       }
-      if (!front && modes[1].getAttribute('aria-pressed') === 'true') await machine; // so that its first picture is the machine, whatever is picked by then
-      if (!scene || b !== on) return;
-      if (game) { scene.begin(false); set(100); canvas.focus({ preventScroll: true }); }
-      screen.show(scene); requestAnimationFrame(() => requestAnimationFrame(() => still.classList.add('gone'))); // once the display has painted, which takes a slow phone a moment
-      if (left && !game) { left = false; screen.see(true).catch(() => {}); }
+      if (!scene || mine !== tap) return;
+      if (!live) {
+        if (front && !there && !asked) light();
+        while (!front && whole() && !there) await Promise.race([machine, new Promise(r => { wake = r; })]); // on its own page the first picture is the machine, whatever is picked by then, unless you press Light
+        if (mine !== tap) return;
+        live = true; tell();
+      }
+      if (game) { scene.begin(false); if (document.activeElement === focus) canvas.focus({ preventScroll: true }); }
+      screen.show(scene, hands); requestAnimationFrame(() => requestAnimationFrame(() => still.classList.add('gone'))); // once the display has painted, which takes a slow phone a moment
+      if (left && !game) { left = false; look(true); }
     }
     picks.forEach(b => { b.addEventListener('click', () => pick(b)); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) center(b); }); }); // the frame of a focused one would fade out at the edge
     slider.addEventListener('input', () => { runs = false; if (front) take(); if (button) button.hidden = true; screen.next(); });
     modes.forEach(b => b.addEventListener('click', () => {
-      const all = b.dataset.see === 'machine'; take(); opens = all && !front; left = false; flip(all); // at once, though the machine may still have to load
-      screen.see(all).catch(() => b.parentElement.remove()); if (!all && !on) pick(picks[0]); // the light needs no machine
+      const all = b.dataset.see === 'machine'; take(); left = false; asked = all; if (!live) runs = false; // you have not seen the motor start, so it runs already
+      look(all); wake(); if (!all && !on) pick(picks[0]); // the light needs no machine
     }));
 
     // Less motion asked for: on the front page the panel stands, with one slice lit, until you press the button or move the slider. Whoever
     // asks in the middle of the opening gets that at once, and after it everything stays as it was picked, and stands.
     const button = el.querySelector('.spin-motor'); button?.addEventListener('click', () => { set(100); canvas.focus({ preventScroll: true }); });
     const rest = () => { runs = false; bring(); if (front && opens) { slider.value = 0; button.hidden = false; } }; if (calm.matches) rest();
-    let begin = () => {}; // not calm itself hears of it: the display reads that one in every frame, and Chrome then sends it no event
-    matchMedia(calm.media).addEventListener?.('change', () => { if (calm.matches) { bring(); if (runs) { rest(); begin(); } } screen.next(); });
+    // Not calm itself hears of it: the display reads that one in every frame, and Chrome then sends it no event.
+    matchMedia(calm.media).addEventListener?.('change', () => { if (calm.matches) { bring(); if (runs) rest(); } screen.next(); });
 
-    const machine = screen.load().catch(() => { modes[0].parentElement.remove(); take(); }); // without its file there is the light alone
+    const machine = screen.load().then(async () => { if (opens && !calm.matches && !await arrive(canvas) && opens) light(); }, // further down the page: the display runs, as after the opening
+      () => { modes[0].parentElement.remove(); light(); }).then(() => { there = true; }); // without its file there is the light alone
     await shapes; // without them there is nothing to show: the photo
     await machine;
-    if (front && !calm.matches && !await arrive(canvas) && opens) { take(); runs = false; flip(false); } // further down the page: the display runs, as after the opening
     await (on ? made.get(on).catch(() => {}) : pick(picks[0]));
-    begin = () => { if (opens && on.dataset.kind !== 'pong') screen.open(front && !calm.matches ? course : null); else take(); }; begin();
   }
 
   // The display in el, or a photo of it without WebGL or without its files. A phone may take the drawing away while you are elsewhere: then
