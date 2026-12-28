@@ -533,6 +533,8 @@ body:has(.lost) main { flex: 1; }
 }
 @media (min-width: 900px) and (max-height: 30rem) { .thing { --top: 3.675rem; } body:has(.thing) .top { position: static; width: auto; } }
 
+@media (scripting: none) { .turn-hint, .turn-grip, .hold, .press { display: none; } .spin canvas { visibility: hidden; } } /* without scripts they would do nothing */
+
 /* A contrast theme of Windows takes every background color away. What is drawn with one gets a color of the theme: the sliders, the bars,
    the lamps, the red button, and whatever is chosen in a row of buttons */
 @media (forced-colors: active) {
