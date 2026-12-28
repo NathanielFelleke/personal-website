@@ -1,6 +1,11 @@
 {{/* Any picture, the way the program behind the LED panel would show it. bench.js has the program's picture code, tools/panel.mjs checks it against the C++. */}}
 <div class="panel">
   <button class="panel-look" type="button" aria-label="The LED panel"><canvas width="128" height="128"></canvas></button>
+  <script>{ // as large as paint() in bench.js will make it, before the first photo is there: on a slow line the page below would jump down when it comes
+    document.documentElement.style.overflowY = 'scroll'; // the bar is there from the start: one that comes later makes the panel smaller, and the page jumps. Not :has() in bench.css: Firefox before 121 doesn't know it
+    const canvas = document.querySelector('.panel-look canvas'), fit = () => { if (canvas.width > 128) return; const dpr = devicePixelRatio || 1; canvas.style.width = Math.max(1, Math.floor(Math.min(canvas.closest('.panel').clientWidth, innerHeight * .8) * dpr / 128)) * 128 / dpr + 'px'; };
+    fit(); addEventListener('resize', fit); // also on a phone that is turned before; from the first photo on, when paint() has made the canvas larger, this is paint()'s matter
+  }</script>
   <noscript><img src="/media/panel.webp" alt="The Golden Gate Bridge in round LEDs."></noscript>
   <p class="panel-says" role="status">Press the panel to look closer.</p>
   <div class="panel-pics" role="group" aria-label="Picture on the panel">
