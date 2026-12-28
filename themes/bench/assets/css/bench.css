@@ -384,12 +384,12 @@ body:has(.lost) main { flex: 1; }
 .tally-bars div { display: grid; text-align: center; font-weight: 700; }
 .tally-bars div::before { content: ""; order: 1; height: calc(var(--n) * var(--unit)); background: var(--ink); }
 .tally-bars b { position: relative; order: 2; font-size: 1.7rem; font-weight: 800; font-stretch: 75%; }
-.tally-bars span { font-size: 1rem; }
+.tally-bars span { font-size: min(1rem, (100vw - 2 * var(--pad) - 28px) / 11.6); } /* three digits are never wider than their bar */
 /* 1,073 / 8 = 134. The line is measured from the foot of the bars, however large the digits below them are: a piece over each digit, and over half of the gaps beside it */
 .tally-bars b::before { content: ""; position: absolute; inset: auto -2px 100%; margin-bottom: calc(134 * var(--unit)); border-top: 4px solid var(--red); }
 .tally-bars div:first-child b::before { left: 0; }
 .tally-bars div:last-child b::before { right: 0; }
-@media (max-width: 375px) { .tally-bars span { font-stretch: 75%; } }
+@media (max-width: 375px), (max-width: 18rem) { .tally-bars span { font-stretch: 75%; } }
 
 /* Photo page: rows that fill the width, whatever shapes are in them */
 .wall { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 3rem; }
