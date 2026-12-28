@@ -45,7 +45,7 @@ h1, h2 {
 
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 4px; }
-a[href^="mailto:"] { padding-block: .75rem; } /* a thumb's height, in the middle of a line */
+a[href^="mailto:"] { padding-block: .75rem; word-break: break-word; overflow-wrap: anywhere; } /* a thumb's height, in the middle of a line; with very large letters the address takes two */
 :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 
 .go {
