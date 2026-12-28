@@ -326,7 +326,7 @@ a[href^="mailto:"] { padding-block: .75rem; word-break: break-word; overflow-wra
 .panel-pics label:not(.on) img { opacity: .3; }
 .panel-pics [aria-pressed="true"], .panel-pics .on { outline: 5px solid #B8C4AA; outline-offset: -1px; }
 .panel-pics :focus-visible, .panel-pics label:has(:focus-visible) { outline: 4px solid #fff; outline-offset: 3px; }
-@media (max-width: 375px) { .panel-pics label { font-size: 1rem; font-stretch: 75%; } } /* or the word is wider than its frame with large letters */
+@media (max-width: 23.4375rem) { .panel-pics { gap: min(.5rem, 8px); } .panel-pics label { font-size: min(1rem, 5.5vw); font-stretch: 75%; } } /* or the word is wider than its frame */
 .panel-pics input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .panel [data-colors]::after { content: ""; display: block; height: 8px; margin-top: 5px; background: var(--strip); }
 @media (scripting: none) { .panel > :not(noscript) { display: none; } }
@@ -396,7 +396,7 @@ body:has(.lost) main { flex: 1; }
 .tally-bars b::before { content: ""; position: absolute; inset: auto -2px 100%; margin-bottom: calc(134 * var(--unit)); border-top: 4px solid var(--red); }
 .tally-bars div:first-child b::before { left: 0; }
 .tally-bars div:last-child b::before { right: 0; }
-@media (max-width: 375px), (max-width: 18rem) { .tally-bars span { font-stretch: 75%; } }
+@media (max-width: 23.4375rem) { .tally-bars span { font-stretch: 75%; } }
 
 /* Photo page: rows that fill the width, whatever shapes are in them */
 .wall { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 3rem; }
