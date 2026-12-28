@@ -525,6 +525,16 @@ body:has(.lost) main { flex: 1; }
 }
 @media (min-width: 900px) and (max-height: 30rem) { .thing { --top: 3.675rem; } body:has(.thing) .top { position: static; width: auto; } }
 
+/* A contrast theme of Windows takes every background color away. What is drawn with one gets a color of the theme: the sliders, the bars,
+   the lamps, the red button, and whatever is chosen in a row of buttons */
+@media (forced-colors: active) {
+  .hold input, .spin-speed input { forced-color-adjust: none; --ink: CanvasText; }
+  .tally-bars div::before, .press-bits i.on { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; }
+  .press-button { padding: 14px; border: 3px solid; }
+  .press-button span, .piano .piano-play { border: 3px solid; }
+  .spin-pick button[aria-pressed="true"], .spin-switch button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; --ink: HighlightText; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
