@@ -120,6 +120,9 @@ a[href^="mailto:"] { padding-block: .75rem; word-break: break-word; overflow-wra
 .thing .spin-view:has(.spin-score:not([hidden])) + .spin-why, .thing .spin-view:has(.spin-still:not(.gone)) + .spin-why .turn-hint { visibility: hidden; } /* not in a game, and nothing to turn yet */
 .spin .spin-see { flex-wrap: wrap; row-gap: .75rem; } /* with large letters the slider goes below the switch, on every page */
 .spin .hold-ends { gap: .5rem; white-space: nowrap; }
+@media (max-width: 12rem) { .spin .hold-ends { flex-wrap: wrap; } }
+@media (max-width: 16rem) { .spin .spin-switch button { padding-inline: .45rem; } }
+.spin .spin-switch { flex-wrap: wrap; max-width: 100%; } /* on the smallest phone with the largest letters one goes below the other */
 @media (min-width: 600px) and (min-height: 30.01rem) { /* the shapes in two rows; a phone keeps one that scrolls */
   .thing .spin-pick { flex-direction: column; overflow: visible; --ends: none; }
   .thing .spin-pick::after { content: none; }
@@ -241,6 +244,8 @@ a[href^="mailto:"] { padding-block: .75rem; word-break: break-word; overflow-wra
 .spin-count i { display: block; width: .7rem; height: .7rem; margin-bottom: .3rem; border: 2px solid var(--red); }
 .spin-count.hit i { background: #ff3a28; border-color: #ff3a28; }
 .spin.whole .spin-count { visibility: visible; }
+@media (max-width: 18rem) { .spin-count ~ .turn-hint { bottom: auto; top: 0; } } /* with very large letters the two don't fit side by side */
+@media (max-height: 11rem), (max-width: 18rem) and (max-height: 20rem) { .spin-count { font-size: 16px; } } /* or it would be higher than the display, and lie on the hint */
 @media (scripting: none) { .spin-pick, .spin-see { display: none; } }
 
 /* The same thing small, in the corner between the title and the photo */
@@ -275,7 +280,7 @@ a[href^="mailto:"] { padding-block: .75rem; word-break: break-word; overflow-wra
 .piano-white .y { fill: #ff4; }
 .piano-set { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: .75rem var(--pad) 1.1rem; }
 .piano button { min-height: 44px; border: 0; background: none; color: #fff; font: 700 1.05rem/1.1 "Ubuntu Sans derivative Latin", sans-serif; white-space: nowrap; cursor: pointer; }
-.piano .piano-play { min-width: 9.5rem; min-height: 48px; padding: .35rem 1rem; background: #B8C4AA; color: #202020; }
+.piano .piano-play { min-width: min(9.5rem, 100%); white-space: normal; min-height: 48px; padding: .35rem 1rem; background: #B8C4AA; color: #202020; }
 .piano .piano-play:hover { background: #cdd7c1; }
 .piano .spin-switch { align-self: center; flex-wrap: wrap; max-width: 100%; }
 .piano-top { flex: 0 0 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.5rem; }
@@ -340,6 +345,7 @@ a[href^="mailto:"] { padding-block: .75rem; word-break: break-word; overflow-wra
 .press-button:hover span { background: #c01d14; }
 .press-button:active span { transform: scale(.9); }
 .press-count { grid-column: 1 / -1; margin: .9rem 0 0; }
+@media (max-width: 255px) { .press { grid-template-columns: 1fr; gap: 1rem; } .press-side { justify-self: start; } } /* a phone zoomed in to twice the size: the button goes below the number */
 
 
 
@@ -396,7 +402,7 @@ body:has(.lost) main { flex: 1; }
 .wall { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 3rem; }
 .wall > p, .wall > h2 { flex: 0 0 100%; margin: 0; padding: 0 var(--pad); }
 .wall > p { max-width: calc(38rem + 2 * var(--pad)); padding-top: .4rem; padding-bottom: .6rem; }
-.wall > h2 { padding-top: 2.4rem; padding-bottom: .6rem; font-size: clamp(2.2rem, 1.7rem + 2vw, 3.4rem); }
+.wall > h2 { padding-top: 2.4rem; padding-bottom: .6rem; font-size: min(clamp(2.2rem, 1.7rem + 2vw, 3.4rem), 17vw); } /* its longest word fits a phone, however large the letters */
 .wall figure { flex: calc(var(--w) / var(--h) * 100) 1 calc(var(--w) / var(--h) * 60vw); margin: 0; }
 .wall .open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .wall figure img { width: 100%; }
