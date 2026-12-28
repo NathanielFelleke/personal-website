@@ -500,15 +500,16 @@ const site = (() => {
   // --- number generator ---
   function press(el) {
     const numbers = el.dataset.numbers, digit = el.querySelector('.press-digit'), bits = [...el.querySelectorAll('i')], count = el.querySelector('b');
-    let n = 0, timers = [], last = -Infinity; const SHOW = 470; // ms from a press to its number
+    let n = 0, timers = [], last = -Infinity, show; const SHOW = 470; // ms from a press to its number
     el.querySelector('button').addEventListener('click', e => {
-      const quick = e.timeStamp - last < SHOW; last = e.timeStamp; // pressed again before the number came: from now on each is there at once
-      timers.forEach(clearTimeout); n = (n + 1) % numbers.length;
-      const value = +numbers[n], step = calm.matches || quick ? 0 : SHOW / 3.6;
-      el.classList.add('busy'); bits.forEach(b => b.classList.remove('on'));
+      const quick = e.timeStamp - last < SHOW, due = show; last = e.timeStamp; // pressed again before the number came: from now on each is there at once
+      timers.forEach(clearTimeout); due?.(); n = (n + 1) % numbers.length;
+      const value = +numbers[n], step = due ? 28 : calm.matches || quick ? 0 : SHOW / 3.6, light = (b, i) => b.classList.toggle('on', value >> (2 - i) & 1);
+      if (!due) { el.classList.add('busy'); bits.forEach(b => b.classList.remove('on')); }
       // the first timer to run out catches the highest bit
-      timers = bits.map((b, i) => setTimeout(() => b.classList.toggle('on', !!(value >> (2 - i) & 1)), step * (i + 1)));
-      timers.push(setTimeout(() => { digit.textContent = value; count.textContent = (n + 1).toLocaleString('en-US'); el.classList.remove('busy'); el.dispatchEvent(new CustomEvent('number', { detail: value })); }, step * 3.6));
+      timers = bits.map((b, i) => setTimeout(light, step * (i + 1), b, i));
+      show = () => { show = null; bits.forEach(light); digit.textContent = value; count.textContent = (n + 1).toLocaleString('en-US'); el.classList.remove('busy'); el.dispatchEvent(new CustomEvent('number', { detail: value })); };
+      timers.push(setTimeout(show, step * 3.6));
     });
   }
 
