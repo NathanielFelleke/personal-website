@@ -100,9 +100,9 @@ a[href^="mailto:"] { padding-block: .75rem; word-break: break-word; overflow-wra
 .band p { max-width: 34rem; }
 
 /* Front page: the machine with its two rows, then his words. On a phone the words are below it, and as much of one screen as the
-   header, the rows and his name leave is the machine's. --top is as high as the header, --rest the line below the machine, the rows
-   and the name. */
-.thing { --screen: 100svh; --top: 3.555rem; --rest: 15.75rem; --view: min(112vw, var(--screen) - var(--top) - var(--rest)); display: flex; flex-direction: column; min-height: calc(var(--screen) - var(--top)); }
+   header, the rows and his name leave is the machine's, but never less than 128 pixels: with very large letters nothing was left.
+   --top is as high as the header, --rest the line below the machine, the rows and the name. */
+.thing { --screen: 100svh; --top: 3.555rem; --rest: 15.75rem; --view: max(128px, min(112vw, var(--screen) - var(--top) - var(--rest))); display: flex; flex-direction: column; min-height: calc(var(--screen) - var(--top)); }
 @media (max-width: 375px) { .thing { --top: 3.42rem; } .spin .spin-see { column-gap: .6rem; } }
 @media (min-width: 600px) { .thing { --rest: 20.5rem; } }
 .thing .spin { position: relative; flex: 1; display: flex; flex-direction: column; min-height: calc(var(--view) + 10.25rem); }
@@ -128,8 +128,9 @@ a[href^="mailto:"] { padding-block: .75rem; word-break: break-word; overflow-wra
 /* less motion asked for: the panel stands, and a button for the motor */
 .thing .spin-motor { position: absolute; right: var(--pad); bottom: .5rem; padding: .35rem 1rem; background: #B8C4AA; color: #202020; }
 .thing .spin-motor:hover { background: #cdd7c1; }
-/* a phone lying down: the words beside the display, and the switch between them, so that only one row takes from the height */
-@media (max-height: 30rem) and (min-aspect-ratio: 3 / 2) {
+/* a phone lying down: the words beside the display, and the switch between them, so that only one row takes from the height. Not on a
+   laptop that is zoomed in by 400 %, nor with very large letters: there is no room for two columns, and the words ran off the page */
+@media (max-height: 30rem) and (min-aspect-ratio: 3 / 2) and (min-width: 28rem) {
   .thing { flex-direction: row; }
   .thing .spin { flex: 0 0 60%; min-width: 0; align-self: start; height: calc(var(--screen) - var(--top)); display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr) auto; }
   .thing .spin, .thing .spin-view { min-height: 0; }
