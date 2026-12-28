@@ -609,7 +609,7 @@ const site = (() => {
       look.setAttribute('aria-label', `${title}, on the LED panel. ${corner ? 'Step back' : 'Look closer'}`);
     }
     async function load(img, name, mark) { // an album cover is square, so the middle square of the picture stands in for one
-      const mine = ++turn; await img.decode(); if (mine !== turn) return; // a slow photo doesn't replace a later pick
+      const mine = ++turn; await img.decode().catch(e => { if (mine === turn) throw e; }); if (mine !== turn) return; // a slow photo doesn't replace a later pick, nor does one that fails
       const side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement('canvas'), ctx = c.getContext('2d'); c.width = c.height = COVER;
       ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, COVER, COVER);
       cover = ctx.getImageData(0, 0, COVER, COVER).data; title = name; mark(); show(true); next();
@@ -643,6 +643,14 @@ const site = (() => {
     pick(pics[0]);
   }
 
+  // --- photos in two sizes ---
+  // Without the big one the copy comes, or stays. On a turned phone Chrome would drop it.
+  let wide; const sizes = () => { const turned = wide && wide !== innerWidth; wide = innerWidth; document.querySelectorAll('img[srcset*="webp"]').forEach(img => {
+    const both = img.dataset.both ??= img.srcset, next = new Image();
+    if (img.naturalWidth && turned) { img.srcset = img.currentSrc; next.onload = () => { img.srcset = next.currentSrc; }; next.sizes = img.sizes; next.srcset = both; }
+    if (!img.naturalWidth && img.complete && img.srcset === both) img.srcset = both.split(' ')[0];
+  }); };
+
   // --- photo viewer ---
   // Where a finger went from a to b: 1 for the next photo, -1 for the one before, 0 if it moved more up or down, or hardly.
   const swipe = (a, b) => { const x = b.clientX - a.clientX; return Math.abs(x) > Math.max(60, Math.abs(b.clientY - a.clientY)) ? -Math.sign(x) : 0; };
@@ -650,17 +658,18 @@ const site = (() => {
     if (!box.showModal) { box.remove(); return; } // an iPhone from before 2022: the photos stay photos
     let big = box.querySelector('img'), late; const text = box.querySelector('p');
     const shots = [...root.querySelectorAll('.wall figure')].map(f => ({ img: f.querySelector('img'), text: f.querySelector('figcaption')?.textContent || '' }));
-    let at = 0, down = null;
+    let at = 0, turn = 0, down = null;
     const put = (photo, name) => { clearTimeout(late); box.classList.remove('waits'); big.replaceWith(photo); big = photo; text.textContent = name || photo.alt; text.classList.toggle('heard', !name); };
     // A photo and its name change together. First the one that the page already has, then the big one; until either is there the photo
     // before it is dim, and the line says that the next one is loading.
     const show = i => {
-      const mine = at = (i + shots.length) % shots.length, { img, text: name } = shots[at], full = img.src; let done = false;
+      const mine = ++turn, { img, text: name } = shots[at = (i + shots.length) % shots.length], full = img.src; let best; // what an earlier turn asked for comes too late, also for the same photo
       clearTimeout(late); late = setTimeout(() => { box.classList.add('waits'); text.classList.remove('heard'); text.textContent = 'Loading…'; }, 150);
-      for (const src of new Set([img.naturalWidth ? img.currentSrc : full, full])) {
+      const get = (src, copy) => {
         const photo = new Image(); photo.alt = img.alt; photo.decoding = 'sync';
-        photo.onload = photo.onerror = () => { if (mine !== at || done) return; done = src === full; put(photo, name); }; photo.src = src;
-      }
+        photo.onload = () => { if (mine === turn && best !== full) put(photo, name, best = src); };
+        photo.onerror = () => { if (mine === turn && !best) copy ? get(copy) : put(photo, name); }; photo.src = src;
+      }; if (img.naturalWidth) get(img.currentSrc); get(full, img.srcset.split(' ')[0]);
     };
     // In a photo you zoomed into, a finger moves around. The browser does that itself, if it may.
     const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01, fit = () => { box.style.touchAction = zoomed() ? 'auto' : ''; };
@@ -689,7 +698,7 @@ const site = (() => {
   }
 
   return {
-    ahead, chip, pong, swipe, motor, opening, blend, rundown,
+    ahead, sizes, chip, pong, swipe, motor, opening, blend, rundown,
     leds: { COVER, LEDS, shrink, luv, dither, lightUp }, // for tools/panel.mjs
     start(root) {
       root.querySelectorAll('.turn').forEach(el => turntable(el, root));
@@ -704,4 +713,4 @@ const site = (() => {
     },
   };
 })();
-document.addEventListener('DOMContentLoaded', () => { site.start(document); addEventListener('load', () => setTimeout(site.ahead, 1500)); }); // ahead: when the page itself has what it needs
+document.addEventListener('DOMContentLoaded', () => { site.start(document); site.sizes(); ['resize', 'error'].forEach(e => addEventListener(e, site.sizes, true)); addEventListener('load', () => setTimeout(site.ahead, 1500)); }); // ahead: when the page itself has what it needs
