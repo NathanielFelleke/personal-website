@@ -650,12 +650,12 @@ const site = (() => {
     let big = box.querySelector('img'), late; const text = box.querySelector('p');
     const shots = [...root.querySelectorAll('.wall figure')].map(f => ({ img: f.querySelector('img'), text: f.querySelector('figcaption')?.textContent || '' }));
     let at = 0, down = null;
-    const put = (photo, name) => { clearTimeout(late); box.classList.remove('waits'); big.replaceWith(photo); big = photo; text.textContent = name; };
+    const put = (photo, name) => { clearTimeout(late); box.classList.remove('waits'); big.replaceWith(photo); big = photo; text.textContent = name || photo.alt; text.classList.toggle('heard', !name); };
     // A photo and its name change together. First the one that the page already has, then the big one; until either is there the photo
     // before it is dim, and the line says that the next one is loading.
     const show = i => {
       const mine = at = (i + shots.length) % shots.length, { img, text: name } = shots[at], full = img.src; let done = false;
-      clearTimeout(late); late = setTimeout(() => { box.classList.add('waits'); text.textContent = 'Loading…'; }, 150);
+      clearTimeout(late); late = setTimeout(() => { box.classList.add('waits'); text.classList.remove('heard'); text.textContent = 'Loading…'; }, 150);
       for (const src of new Set([img.naturalWidth ? img.currentSrc : full, full])) {
         const photo = new Image(); photo.alt = img.alt; photo.decoding = 'sync';
         photo.onload = photo.onerror = () => { if (mine !== at || done) return; done = src === full; put(photo, name); }; photo.src = src;
