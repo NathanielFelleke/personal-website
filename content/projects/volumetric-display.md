@@ -52,7 +52,7 @@ Here are six of them again, from the files in [our code](https://github.com/liam
 
 The teapot is one I designed and 3D-printed for a class: an assassin's teapot, which pours two different liquids from one spout. A wall inside keeps them apart, and which one comes out depends on which of the two vent holes in the handle you cover.
 
-Each turn is 1,024 thin columns of light, and each column sits at its own distance from the middle. Slow it down to see the panel lay them out one by one. Machine shows the rig that does it: the frame and the mount come from our CAD files, the rest is modelled from the report and photos.
+Each turn is 1,024 thin columns of light, and each column sits at its own distance from the middle. Slow it down to see the panel lay them out one by one. Machine shows the rig that does it: the frame and the mount come from our CAD files, the rest is modeled from the report and photos.
 
 {{< spin >}}
 
