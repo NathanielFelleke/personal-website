@@ -330,7 +330,9 @@ a[href^="mailto:"] { padding-block: .75rem; word-break: break-word; overflow-wra
 .panel-pics label:not(.on) img { opacity: .3; }
 .panel-pics [aria-pressed="true"], .panel-pics .on { outline: 5px solid #B8C4AA; outline-offset: -1px; }
 .panel-pics :focus-visible, .panel-pics label:has(:focus-visible) { outline: 4px solid #fff; outline-offset: 3px; }
-@media (max-width: 23.4375rem) { .panel-pics { gap: min(.5rem, 8px); } .panel-pics label { font-size: min(1rem, 5.5vw); font-stretch: 75%; } } /* or the word is wider than its frame */
+@media (max-width: 23.4375rem) { .panel-pics { gap: min(.5rem, 8px); } }
+.panel-pics label { container-type: inline-size; } @container (max-width: calc(3.4rem + 10px)) { .panel-pics span { font-size: min(1em, 41cqi); font-stretch: 75%; } } /* only where the word would be wider than its frame */
+@supports not (container-type: inline-size) { @media (max-width: 23.4375rem) { .panel-pics label { font-size: min(1rem, 5.5vw); font-stretch: 75%; } } } /* as it was, before Safari 16 and Firefox 110 */
 .panel-pics input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .panel [data-colors]::after { content: ""; display: block; height: 8px; margin-top: 5px; background: var(--strip); }
 @media (scripting: none) { .panel > :not(noscript) { display: none; } }
