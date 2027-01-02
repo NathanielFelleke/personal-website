@@ -44,9 +44,9 @@
   </div>
 </section>
 {{ end }}
-<script>{ // the photos wait until the display has its files (bench.js says when) or somebody scrolls: on a slow line they would hold it up
+<script>{ // the photos wait until the display has its files (bench.js says when) or somebody scrolls: on a slow line they would hold it up. Each keeps its place: without a file Safari makes it as high as its words
   const photos = document.querySelectorAll('section img[loading]'), go = () => photos.forEach(i => { i.srcset ||= i.dataset.srcset ?? ''; i.src ||= i.dataset.src; });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) photos.forEach(i => { for (const a of ['src', 'srcset']) if (i[a]) { i.dataset[a] = i.getAttribute(a); i.removeAttribute(a); } });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) photos.forEach(i => { i.style.aspectRatio = i.getAttribute('width') + '/' + i.getAttribute('height'); for (const a of ['src', 'srcset']) if (i[a]) { i.dataset[a] = i.getAttribute(a); i.removeAttribute(a); } });
   for (const e of ['display', 'scroll']) addEventListener(e, go, { once: true });
 }</script>
 {{ end }}
