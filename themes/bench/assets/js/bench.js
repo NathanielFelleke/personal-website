@@ -288,7 +288,7 @@ const site = (() => {
 
   // A file of shapes, as tools/shapes.mjs packs them.
   const packs = {}, pack = path => packs[path] ??= (async () => {
-    const url = file(path), inline = url.startsWith('data:'), got = inline || await fetch(url); if (!inline && !got.ok) throw new Error(path + ': ' + got.status);
+    const url = file(path), inline = url.startsWith('data:'), got = inline || await rig.get(url); if (!inline && !got.ok) throw new Error(path + ': ' + got.status);
     const bytes = inline ? Uint8Array.from(atob(url.split(',')[1]), c => c.charCodeAt(0)) : new Uint8Array(await got.arrayBuffer());
     return {
       shape(n) { // the dots of shape n

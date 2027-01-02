@@ -2,8 +2,9 @@
      tools/rig.mjs packs the machine from the CAD; rig.js draws it. The still is what you see until then, from tools/still.mjs.
      It begins with the whole machine. The front page (open) starts its motor (opening, until that is over), says below it why there is a
      shape, has no step count, and has a button for viewers who want less motion. The two files it cannot begin without are asked for here,
-     and not only once bench.js runs; by a script, so that nobody loads them who has scripts off or saves data. */}}
-<script>navigator.connection?.saveData || ['shapes', 'rig'].forEach(f => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: '', href: `/media/${f}.bin` })))</script>
+     and not only once bench.js runs; by a script, so that nobody loads them who has scripts off or saves data. It fetches them itself and rig.get
+     takes them over: what a <link rel="preload"> brought, Safari loaded a second time. */}}
+<script>window.early = {}; navigator.connection?.saveData || ['shapes', 'rig'].forEach(f => { const url = `/media/${f}.bin`; (early[url] = fetch(url)).catch(() => {}); })</script>
 <div class="spin{{ if .open }} opening{{ end }}" data-shapes="/media/shapes.bin" data-rig="/media/rig.bin"{{ if .open }} data-open{{ end }}>
   <div class="spin-view">
     <canvas tabindex="0" role="img" aria-label="The spinning display, drawing the Stanford Bunny in dots of light. Drag, or use the arrow keys, to walk around it."></canvas>

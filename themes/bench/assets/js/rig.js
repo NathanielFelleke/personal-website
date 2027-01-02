@@ -40,10 +40,13 @@ const rig = (() => {
   const RED = `precision mediump float; varying vec2 g; uniform vec2 glow;
     void main() { float d = 1. - abs(g.y); gl_FragColor = vec4(1., .2, .14, smoothstep(0., .6, d) * glow.x * mix(1., pow(1. - g.x, 1.4), glow.y)); }`;
 
+  // A file, once the one that spin.html asked for before the scripts were there. If that one didn't come, it is asked for again.
+  const get = url => { const it = window.early?.[url]; if (!it) return fetch(url); delete early[url]; return it.catch(() => fetch(url)); };
+
   // The parts in a file from tools/rig.mjs, in two lists, or three if some are clear. ready() sets the program and the camera, then
   // show(list, alpha) draws one, or with line its hard edges.
   async function solid(gl, program, PLACE, MOVE, GLOW, url) {
-    const file = url.startsWith('data:') ? Uint8Array.from(atob(url.split(',')[1]), c => c.charCodeAt(0)).buffer : await fetch(url).then(r => { if (!r.ok) throw new Error(url + ': ' + r.status); return r.arrayBuffer(); });
+    const file = url.startsWith('data:') ? Uint8Array.from(atob(url.split(',')[1]), c => c.charCodeAt(0)).buffer : await get(url).then(r => { if (!r.ok) throw new Error(url + ': ' + r.status); return r.arrayBuffer(); });
     const size = new DataView(file).getUint32(0, true), it = JSON.parse(new TextDecoder().decode(new Uint8Array(file, 4, size))), all = new Int16Array(file.slice(4 + size));
     const index = it.corners * 5, edges = index + it.index, up = z => (z - it.mid) / 2, corners = [], faces = [[], [], []], hard = [[], [], []];
     it.put.forEach(([n, a, b, c, d, e, f, g, h, i, x, y, z, moves = 0], at) => { // every part where it stands
@@ -113,5 +116,5 @@ const rig = (() => {
     gl.bindAttribLocation(p, 0, 'a'); gl.bindAttribLocation(p, 1, 'b'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     return new Proxy({}, { get: (c, n) => n === 'use' ? gl.useProgram(p) : c[n] ??= gl.getUniformLocation(p, n) });
   };
-  return Object.assign(machine, { solid, program, FRONT: -1.7 }); // -yaw, known before the file is there (tools/preview.test.mjs compares)
+  return Object.assign(machine, { get, solid, program, FRONT: -1.7 }); // -yaw, known before the file is there (tools/preview.test.mjs compares)
 })();
