@@ -48,7 +48,7 @@ I bought the panels instead of making them. Each one is about 30 dollars and a p
 
 ## What I didn't finish
 
-![The three panels, dark, on top of an old wooden upright piano.](/media/piano-keys.webp "On a piano. I didn't get to film it playing there before winter break.")
+![The three panels, dark, on top of an old wooden upright piano.](/media/piano-keys.webp "On a piano. I didn’t get to film it playing there before winter break.")
 
 I wanted sensors on all 88 keys, and a score for how well you play. I ran out of time. I had made three boards, one for each octave. Without the sensors, one of them runs all three panels.
 

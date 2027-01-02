@@ -20,7 +20,7 @@ I made it in fall 2024 in How to Make (Almost) Anything, a class at MIT. [Every 
 
 ## How it works
 
-{{< clip src="/media/speaker.mp4" poster="/media/speaker.webp" w="960" h="540" alt="A hand holds the board in front of the camera, turns it until it is seen from the side, and turns it back." caption="Turning it in front of the camera. I left out the sound: it plays a recording of whispers that isn't mine." >}}
+{{< clip src="/media/speaker.mp4" poster="/media/speaker.webp" w="960" h="540" alt="A hand holds the board in front of the camera, turns it until it is seen from the side, and turns it back." caption="Turning it in front of the camera. I left out the sound: it plays a recording of whispers that isn’t mine." >}}
 
 High sounds spread out less than low ones, so they are easier to aim. These transducers play at 40 kHz, twice as high as people can hear. The sound I want you to hear rides on top of that, and comes back out when it hits a surface.
 
